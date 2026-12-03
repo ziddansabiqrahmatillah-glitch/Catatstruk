@@ -78,7 +78,19 @@
             transform: translateY(20px);
             opacity: 0;
         }
-    
+
+        /* Neon Glow Hijau Tosca & Merah Menyala */
+        .neon-tosca {
+            background: linear-gradient(145deg, rgba(20, 184, 166, 0.14), rgba(16, 185, 129, 0.08));
+            border: 1px solid rgba(45, 212, 191, 0.85);
+            box-shadow: 0 0 14px rgba(20, 184, 166, 0.35), inset 0 0 10px rgba(45, 212, 191, 0.14);
+        }
+        .neon-red {
+            background: linear-gradient(145deg, rgba(244, 63, 94, 0.14), rgba(239, 68, 68, 0.08));
+            border: 1px solid rgba(251, 113, 133, 0.9);
+            box-shadow: 0 0 14px rgba(244, 63, 94, 0.35), inset 0 0 10px rgba(251, 113, 133, 0.14);
+        }
+
         html, body {
             min-height: 100dvh;
             width: 100%;
@@ -109,7 +121,6 @@
         #toast {
             bottom: calc(5.25rem + env(safe-area-inset-bottom)) !important;
         }
-
     </style>
 </head>
 <body class="antialiased selection:bg-brand-100 selection:text-brand-900">
@@ -217,7 +228,7 @@
                         <div id="dashboard-wallet-cards" class="space-y-2"></div>
                     </div>
 
-                    <!-- Total Pemasukan & Total Pengeluaran Berdampingan -->
+                    <!-- Total Pemasukan & Total Pengeluaran Berdampingan (Neon Glow Hijau Tosca & Merah Menyala) -->
                     <div class="space-y-1.5">
                         <div class="flex items-center justify-between px-1">
                             <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider" id="dashboard-month-label">Ringkasan Bulan Ini</span>
@@ -227,26 +238,26 @@
                             </button>
                         </div>
                         <div class="grid grid-cols-2 gap-2.5">
-                            <div class="bg-emerald-50/90 border border-emerald-200/80 rounded-2xl p-3 shadow-xs">
-                                <div class="flex items-center gap-1.5 text-emerald-700 mb-1">
-                                    <div class="w-5 h-5 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                            <div class="neon-tosca rounded-2xl p-3">
+                                <div class="flex items-center gap-1.5 text-teal-700 mb-1">
+                                    <div class="w-5 h-5 rounded-lg bg-teal-500 text-white flex items-center justify-center shrink-0 shadow-xs">
                                         <i data-lucide="arrow-down-left" class="w-3.5 h-3.5"></i>
                                     </div>
                                     <span class="text-[10px] font-extrabold uppercase tracking-wide">Total Pemasukan</span>
                                 </div>
-                                <p class="text-sm font-extrabold text-emerald-800 truncate" id="dashboard-total-income">Rp 0</p>
-                                <p class="text-[10px] text-emerald-600 mt-0.5" id="dashboard-income-count">0 transaksi</p>
+                                <p class="text-sm font-extrabold text-teal-800 truncate" id="dashboard-total-income">Rp 0</p>
+                                <p class="text-[10px] text-teal-700/80 mt-0.5" id="dashboard-income-count">0 transaksi</p>
                             </div>
 
-                            <div class="bg-rose-50/90 border border-rose-200/80 rounded-2xl p-3 shadow-xs">
+                            <div class="neon-red rounded-2xl p-3">
                                 <div class="flex items-center gap-1.5 text-rose-700 mb-1">
-                                    <div class="w-5 h-5 rounded-lg bg-rose-600 text-white flex items-center justify-center shrink-0">
+                                    <div class="w-5 h-5 rounded-lg bg-rose-600 text-white flex items-center justify-center shrink-0 shadow-xs">
                                         <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
                                     </div>
                                     <span class="text-[10px] font-extrabold uppercase tracking-wide">Total Pengeluaran</span>
                                 </div>
                                 <p class="text-sm font-extrabold text-rose-800 truncate" id="dashboard-total-expense">Rp 0</p>
-                                <p class="text-[10px] text-rose-600 mt-0.5" id="dashboard-expense-count">0 transaksi</p>
+                                <p class="text-[10px] text-rose-700/80 mt-0.5" id="dashboard-expense-count">0 transaksi</p>
                             </div>
                         </div>
                     </div>
@@ -277,10 +288,10 @@
                                 <p class="text-sm font-extrabold text-white mt-0.5 truncate" id="dash-sales-net">Rp 0</p>
                                 <p class="text-[10px] text-slate-300 mt-0.5" id="dash-sales-count">0 nota</p>
                             </div>
-                            <div class="bg-emerald-500/20 border border-emerald-400/30 rounded-2xl p-2.5">
-                                <p class="text-[10px] text-emerald-200 font-semibold">Laba Kotor / Penjualan</p>
-                                <p class="text-sm font-extrabold text-emerald-300 mt-0.5 truncate" id="dash-sales-profit">Rp 0</p>
-                                <p class="text-[10px] text-emerald-200/80 mt-0.5" id="dash-sales-margin">Margin 0%</p>
+                            <div class="bg-teal-500/20 border border-teal-400/40 rounded-2xl p-2.5">
+                                <p class="text-[10px] text-teal-200 font-semibold">Laba Kotor / Penjualan</p>
+                                <p class="text-sm font-extrabold text-teal-300 mt-0.5 truncate" id="dash-sales-profit">Rp 0</p>
+                                <p class="text-[10px] text-teal-200/80 mt-0.5" id="dash-sales-margin">Margin 0%</p>
                             </div>
                         </div>
 
@@ -320,8 +331,8 @@
                             </div>
                             <span class="text-[9px] font-bold text-slate-700 text-center leading-tight">Keluar</span>
                         </button>
-                        <button type="button" onclick="openInputWithMode('income')" class="bg-white border border-slate-200/80 hover:border-emerald-400 rounded-2xl p-2 flex flex-col items-center justify-center gap-1 shadow-xs active:scale-95 transition">
-                            <div class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                        <button type="button" onclick="openInputWithMode('income')" class="bg-white border border-slate-200/80 hover:border-teal-400 rounded-2xl p-2 flex flex-col items-center justify-center gap-1 shadow-xs active:scale-95 transition">
+                            <div class="w-8 h-8 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center">
                                 <i data-lucide="banknote" class="w-4 h-4"></i>
                             </div>
                             <span class="text-[9px] font-bold text-slate-700 text-center leading-tight">Masuk</span>
@@ -404,13 +415,13 @@
                         </div>
                     </div>
 
-                    <!-- Ringkasan Umum (Saat Semua Sumber Dana Dipilih) -->
+                    <!-- Ringkasan Umum (Saat Semua Sumber Dana Dipilih) dengan Neon Glow -->
                     <div id="history-general-summary" class="grid grid-cols-3 gap-2">
-                        <div class="bg-emerald-50/90 border border-emerald-200/80 rounded-2xl p-2.5">
-                            <p class="text-[9px] font-extrabold text-emerald-700 uppercase">Pemasukan</p>
-                            <p class="text-xs font-extrabold text-emerald-800 mt-0.5 truncate" id="history-sum-income">Rp 0</p>
+                        <div class="neon-tosca rounded-2xl p-2.5">
+                            <p class="text-[9px] font-extrabold text-teal-700 uppercase">Pemasukan</p>
+                            <p class="text-xs font-extrabold text-teal-800 mt-0.5 truncate" id="history-sum-income">Rp 0</p>
                         </div>
-                        <div class="bg-rose-50/90 border border-rose-200/80 rounded-2xl p-2.5">
+                        <div class="neon-red rounded-2xl p-2.5">
                             <p class="text-[9px] font-extrabold text-rose-700 uppercase">Pengeluaran</p>
                             <p class="text-xs font-extrabold text-rose-800 mt-0.5 truncate" id="history-sum-expense">Rp 0</p>
                         </div>
@@ -430,16 +441,16 @@
                             </div>
                             <div class="text-right">
                                 <span class="text-[10px] text-slate-400 block">Saldo Akhir Kini</span>
-                                <span class="text-base font-extrabold text-emerald-400" id="ledger-final-balance">Rp 0</span>
+                                <span class="text-base font-extrabold text-teal-400" id="ledger-final-balance">Rp 0</span>
                             </div>
                         </div>
                         <div class="grid grid-cols-3 gap-2 pt-2 border-t border-white/10 text-center">
                             <div class="bg-white/10 rounded-2xl p-2">
-                                <span class="text-[9px] text-emerald-300 font-bold uppercase block">Pemasukan</span>
+                                <span class="text-[9px] text-teal-300 font-bold uppercase block">Pemasukan</span>
                                 <span class="text-xs font-extrabold text-white" id="ledger-period-income">Rp 0</span>
                             </div>
                             <div class="bg-white/10 rounded-2xl p-2">
-                                <span class="text-[9px] text-rose-300 font-bold uppercase block">Pengeluaran</span>
+                                <span class="text-[9px] text-rose-400 font-bold uppercase block">Pengeluaran</span>
                                 <span class="text-xs font-extrabold text-white" id="ledger-period-expense">Rp 0</span>
                             </div>
                             <div class="bg-white/10 rounded-2xl p-2">
@@ -595,13 +606,13 @@
                                 </div>
                             </div>
 
-                            <div class="bg-emerald-50/80 border border-emerald-200 rounded-2xl p-3 space-y-1.5">
+                            <div class="neon-tosca rounded-2xl p-3 space-y-1.5">
                                 <div class="flex items-center justify-between">
-                                    <label class="text-[11px] font-extrabold text-emerald-900">Laba Kotor / Penjualan (Rp)</label>
-                                    <span class="text-[10px] font-bold text-emerald-700" id="sales-form-margin-badge">Margin 0%</span>
+                                    <label class="text-[11px] font-extrabold text-teal-900">Laba Kotor / Penjualan (Rp)</label>
+                                    <span class="text-[10px] font-bold text-teal-800" id="sales-form-margin-badge">Margin 0%</span>
                                 </div>
-                                <input type="number" id="sales-gross-profit" value="0" oninput="recalculateSalesTotals('profit')" class="w-full text-sm font-extrabold bg-white border border-emerald-300 rounded-xl px-3 py-2 text-emerald-800 outline-none">
-                                <p class="text-[10px] text-emerald-700">Otomatis dihitung dari Penjualan Bersih - Pokok (HPP), atau isi langsung nominal Laba Kotor.</p>
+                                <input type="number" id="sales-gross-profit" value="0" oninput="recalculateSalesTotals('profit')" class="w-full text-sm font-extrabold bg-white border border-teal-300 rounded-xl px-3 py-2 text-teal-900 outline-none">
+                                <p class="text-[10px] text-teal-800">Otomatis dihitung dari Penjualan Bersih - Pokok (HPP), atau isi langsung nominal Laba Kotor.</p>
                             </div>
 
                             <div>
@@ -646,7 +657,7 @@
                                 <span class="text-[10px] font-bold uppercase tracking-wider bg-brand-50 text-brand-700 px-2 py-0.5 rounded-full">Split Akun</span>
                             </div>
                             <p class="text-xs text-slate-500 mb-3">
-                                Foto struk atau input manual tanpa nota. Satu transaksi bisa dipecah ke beberapa Head &amp; Sub-Account.
+                                Foto struk Indomaret, Lotte Mart, atau input manual. Mendukung Qty, Harga Satuan, Potongan Diskon per item, dan pecah ke beberapa Head &amp; Sub-Account.
                             </p>
 
                             <input type="file" id="camera-input" accept="image/*" capture="environment" class="hidden" onchange="handleExpenseImageUpload(event)">
@@ -671,7 +682,7 @@
                                             <span id="ocr-spinner" class="inline-block w-3.5 h-3.5 border-2 border-brand-600 border-t-transparent rounded-full animate-spin"></span>
                                             <p id="ocr-status-title" class="text-xs font-bold text-brand-900 truncate">Memproses struk...</p>
                                         </div>
-                                        <p id="ocr-status-desc" class="text-[11px] text-slate-600 leading-snug">Mengekstrak item &amp; harga.</p>
+                                        <p id="ocr-status-desc" class="text-[11px] text-slate-600 leading-snug">Mengekstrak item, harga &amp; diskon.</p>
                                     </div>
                                 </div>
                             </div>
@@ -700,7 +711,7 @@
 
                             <div>
                                 <label class="block text-[11px] font-semibold text-slate-500 mb-1">Nama Toko / Keterangan</label>
-                                <input type="text" id="input-store" placeholder="Contoh: Indomaret / Warung Makan / Belanja Pasar" class="w-full text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 outline-none focus:border-brand-500 focus:bg-white">
+                                <input type="text" id="input-store" placeholder="Contoh: Indomaret / Lotte Mart / Belanja Pasar" class="w-full text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 outline-none focus:border-brand-500 focus:bg-white">
                             </div>
 
                             <div class="grid grid-cols-12 gap-2.5">
@@ -745,12 +756,12 @@
 
                     <!-- MODE 3: PEMASUKAN -->
                     <div id="income-form-wrapper" class="hidden space-y-4">
-                        <div class="bg-emerald-50/80 rounded-3xl p-4 border border-emerald-200/80">
-                            <h2 class="text-sm font-extrabold text-emerald-950 flex items-center gap-2">
-                                <i data-lucide="banknote" class="w-4 h-4 text-emerald-600"></i>
+                        <div class="neon-tosca rounded-3xl p-4">
+                            <h2 class="text-sm font-extrabold text-teal-950 flex items-center gap-2">
+                                <i data-lucide="banknote" class="w-4 h-4 text-teal-600"></i>
                                 <span>Catat Pemasukan Non-Penjualan</span>
                             </h2>
-                            <p class="text-xs text-emerald-800/80 mt-1">
+                            <p class="text-xs text-teal-900/80 mt-1">
                                 Dana masuk akan langsung menambah saldo akun terpilih (Gaji, Honor, Transfer Masuk, Cashback, dll.).
                             </p>
                         </div>
@@ -758,17 +769,17 @@
                         <div class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-sm space-y-3">
                             <div class="flex items-center justify-between">
                                 <h3 class="text-sm font-bold text-slate-800">Akun Tujuan &amp; Sumber Masuk</h3>
-                                <button type="button" onclick="resetIncomeForm()" class="text-xs font-semibold text-emerald-600 hover:underline">Reset</button>
+                                <button type="button" onclick="resetIncomeForm()" class="text-xs font-semibold text-teal-600 hover:underline">Reset</button>
                             </div>
 
-                            <div class="grid grid-cols-2 gap-2.5 bg-emerald-50/60 p-2.5 rounded-2xl border border-emerald-200/70">
+                            <div class="grid grid-cols-2 gap-2.5 bg-teal-50/60 p-2.5 rounded-2xl border border-teal-200/70">
                                 <div>
-                                    <label class="block text-[10px] font-bold text-emerald-900 uppercase mb-1">Masuk Ke Akun</label>
-                                    <select id="income-wallet" onchange="syncPaymentMethodWithWallet('income-wallet', 'income-payment-method')" class="w-full text-xs font-bold bg-white border border-emerald-200 rounded-xl px-2.5 py-2 text-slate-800 outline-none"></select>
+                                    <label class="block text-[10px] font-bold text-teal-900 uppercase mb-1">Masuk Ke Akun</label>
+                                    <select id="income-wallet" onchange="syncPaymentMethodWithWallet('income-wallet', 'income-payment-method')" class="w-full text-xs font-bold bg-white border border-teal-200 rounded-xl px-2.5 py-2 text-slate-800 outline-none"></select>
                                 </div>
                                 <div>
-                                    <label class="block text-[10px] font-bold text-emerald-900 uppercase mb-1">Metode Terima</label>
-                                    <select id="income-payment-method" class="w-full text-xs font-bold bg-white border border-emerald-200 rounded-xl px-2.5 py-2 text-emerald-700 outline-none">
+                                    <label class="block text-[10px] font-bold text-teal-900 uppercase mb-1">Metode Terima</label>
+                                    <select id="income-payment-method" class="w-full text-xs font-bold bg-white border border-teal-200 rounded-xl px-2.5 py-2 text-teal-700 outline-none">
                                         <option value="Transfer / Debit">Transfer</option>
                                         <option value="Tunai">Tunai</option>
                                         <option value="QRIS">QRIS</option>
@@ -778,17 +789,17 @@
 
                             <div>
                                 <label class="block text-[11px] font-semibold text-slate-500 mb-1">Sumber / Keterangan Pemasukan</label>
-                                <input type="text" id="income-source" placeholder="Contoh: Gaji Bulanan / Transfer Masuk" class="w-full text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 outline-none focus:border-emerald-500 focus:bg-white">
+                                <input type="text" id="income-source" placeholder="Contoh: Gaji Bulanan / Transfer Masuk" class="w-full text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 outline-none focus:border-teal-500 focus:bg-white">
                             </div>
 
                             <div class="grid grid-cols-12 gap-2.5">
                                 <div class="col-span-7">
                                     <label class="block text-[11px] font-semibold text-slate-500 mb-1">Tanggal</label>
-                                    <input type="date" id="income-date" class="w-full text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 outline-none focus:border-emerald-500 focus:bg-white">
+                                    <input type="date" id="income-date" class="w-full text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 outline-none focus:border-teal-500 focus:bg-white">
                                 </div>
                                 <div class="col-span-5">
                                     <label class="block text-[11px] font-semibold text-slate-500 mb-1">Jam (HH:MM)</label>
-                                    <input type="time" id="income-time" class="w-full text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 outline-none focus:border-emerald-500 focus:bg-white">
+                                    <input type="time" id="income-time" class="w-full text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 outline-none focus:border-teal-500 focus:bg-white">
                                 </div>
                             </div>
 
@@ -801,7 +812,7 @@
                         <div class="space-y-2.5">
                             <div class="flex items-center justify-between px-1">
                                 <h3 class="text-sm font-bold text-slate-800">Rincian Pemasukan (<span id="income-item-count-badge">1</span>)</h3>
-                                <button type="button" onclick="addIncomeItemRow()" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold px-3 py-1.5 rounded-xl flex items-center gap-1 transition active:scale-95">
+                                <button type="button" onclick="addIncomeItemRow()" class="bg-teal-50 hover:bg-teal-100 text-teal-700 text-xs font-bold px-3 py-1.5 rounded-xl flex items-center gap-1 transition active:scale-95">
                                     <i data-lucide="plus" class="w-3.5 h-3.5"></i>
                                     <span>Tambah Baris</span>
                                 </button>
@@ -809,12 +820,12 @@
                             <div id="income-items-container" class="space-y-2.5"></div>
                         </div>
 
-                        <div class="bg-emerald-950 text-white rounded-3xl p-4 shadow-lg flex items-center justify-between gap-3">
+                        <div class="bg-teal-950 text-white rounded-3xl p-4 shadow-lg flex items-center justify-between gap-3">
                             <div>
-                                <p class="text-[11px] text-emerald-300 font-medium">Total Pemasukan</p>
+                                <p class="text-[11px] text-teal-300 font-medium">Total Pemasukan</p>
                                 <p class="text-lg font-extrabold" id="income-form-grand-total">Rp 0</p>
                             </div>
-                            <button type="button" onclick="saveIncomeTransaction()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-5 py-3 rounded-2xl shadow-md flex items-center gap-1.5 transition active:scale-95">
+                            <button type="button" onclick="saveIncomeTransaction()" class="bg-teal-600 hover:bg-teal-500 text-white font-bold text-xs px-5 py-3 rounded-2xl shadow-md flex items-center gap-1.5 transition active:scale-95">
                                 <i data-lucide="check" class="w-4 h-4"></i>
                                 <span>Simpan Masuk</span>
                             </button>
@@ -959,7 +970,7 @@
                         <div class="flex items-center justify-between gap-2">
                             <p class="text-[11px] text-slate-300 font-medium truncate" id="report-summary-subtitle">Periode Laporan</p>
                             <div class="flex items-center gap-1.5 shrink-0">
-                                <button type="button" onclick="exportCurrentReportCSV()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-bold px-2.5 py-1.5 rounded-xl flex items-center gap-1 transition active:scale-95">
+                                <button type="button" onclick="exportCurrentReportCSV()" class="bg-teal-600 hover:bg-teal-500 text-white text-[10px] font-bold px-2.5 py-1.5 rounded-xl flex items-center gap-1 transition active:scale-95">
                                     <i data-lucide="download" class="w-3 h-3"></i>
                                     <span>CSV</span>
                                 </button>
@@ -971,13 +982,13 @@
                         </div>
 
                         <div class="grid grid-cols-2 gap-2.5">
-                            <div class="bg-white/10 rounded-2xl p-2.5">
-                                <p class="text-[10px] text-emerald-300 font-bold uppercase">Total Pemasukan</p>
-                                <p class="text-sm font-extrabold text-emerald-400 mt-0.5 truncate" id="report-period-income">Rp 0</p>
+                            <div class="neon-tosca rounded-2xl p-2.5">
+                                <p class="text-[10px] text-teal-800 font-bold uppercase">Total Pemasukan</p>
+                                <p class="text-sm font-extrabold text-teal-950 mt-0.5 truncate" id="report-period-income">Rp 0</p>
                             </div>
-                            <div class="bg-white/10 rounded-2xl p-2.5">
-                                <p class="text-[10px] text-rose-300 font-bold uppercase">Total Pengeluaran</p>
-                                <p class="text-sm font-extrabold text-rose-400 mt-0.5 truncate" id="report-period-expense">Rp 0</p>
+                            <div class="neon-red rounded-2xl p-2.5">
+                                <p class="text-[10px] text-rose-800 font-bold uppercase">Total Pengeluaran</p>
+                                <p class="text-sm font-extrabold text-rose-950 mt-0.5 truncate" id="report-period-expense">Rp 0</p>
                             </div>
                         </div>
 
@@ -1035,6 +1046,22 @@
                         </button>
                     </div>
 
+                    <!-- Pengaturan Gemini API Key untuk Scan Struk & iPos -->
+                    <div class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-sm space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h2 class="text-sm font-bold text-slate-800">API Key Pemindai Struk (Gemini)</h2>
+                                <p class="text-[11px] text-slate-500">Diperlukan agar Scan Struk &amp; Layar iPos berjalan di HP</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <input type="password" id="settings-gemini-api-key" placeholder="AIzaSy..." class="flex-1 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 outline-none focus:border-brand-500 focus:bg-white">
+                            <button type="button" onclick="saveGeminiApiKey()" class="bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl shrink-0 transition active:scale-95">
+                                Simpan
+                            </button>
+                        </div>
+                    </div>
+
                     <!-- Saldo Awal Rekening & Kas -->
                     <div class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-sm space-y-3">
                         <div class="flex items-center justify-between">
@@ -1085,7 +1112,7 @@
                             </button>
                             <input type="file" id="restore-json-input" accept="application/json" class="hidden" onchange="importBackupJSON(event)">
                         </div>
-                        <button type="button" onclick="exportAllTransactionsCSV()" class="w-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-semibold text-xs py-2.5 px-3 rounded-2xl flex items-center justify-center gap-1.5 transition">
+                        <button type="button" onclick="exportAllTransactionsCSV()" class="w-full bg-teal-50 hover:bg-teal-100 text-teal-900 font-semibold text-xs py-2.5 px-3 rounded-2xl flex items-center justify-center gap-1.5 transition">
                             <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
                             <span>Ekspor Semua Transaksi (CSV)</span>
                         </button>
@@ -1260,6 +1287,7 @@
         // ==========================================
         const AUTH_USERS_KEY = 'catatstruk_users_v1';
         const SESSION_KEY = 'catatstruk_active_user_v1';
+        const GEMINI_KEY_STORAGE = 'catatstruk_gemini_api_key_v1';
 
         const MONTH_NAMES_ID = [
             'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
@@ -1267,6 +1295,81 @@
         ];
 
         const HEAD_COLORS = ['indigo', 'emerald', 'amber', 'rose', 'sky', 'purple'];
+
+        function getGeminiApiKey() {
+            return (localStorage.getItem(GEMINI_KEY_STORAGE) || '').trim();
+        }
+
+        function saveGeminiApiKey() {
+            const inputEl = document.getElementById('settings-gemini-api-key');
+            const val = (inputEl?.value || '').trim();
+            localStorage.setItem(GEMINI_KEY_STORAGE, val);
+            showToast(val ? 'API Key Gemini tersimpan!' : 'API Key dikosongkan.');
+        }
+
+        function parseJsonLoose(rawText) {
+            if (!rawText) return null;
+            const cleaned = rawText
+                .replace(/^```(?:json)?\s*/i, '')
+                .replace(/\s*```$/i, '')
+                .trim();
+            try {
+                return JSON.parse(cleaned);
+            } catch (e) {
+                const match = cleaned.match(/\{[\s\S]*\}/);
+                if (match) return JSON.parse(match[0]);
+                throw e;
+            }
+        }
+
+        async function callGeminiVisionJson(base64ImageData, promptText, responseSchema) {
+            const apiKey = getGeminiApiKey();
+            if (!apiKey) {
+                throw new Error('API_KEY_MISSING');
+            }
+            const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+            let lastErr = null;
+
+            for (const model of models) {
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+                const payload = {
+                    contents: [{
+                        role: 'user',
+                        parts: [
+                            { text: promptText },
+                            { inlineData: { mimeType: 'image/jpeg', data: base64ImageData } }
+                        ]
+                    }],
+                    generationConfig: {
+                        responseMimeType: 'application/json',
+                        responseSchema
+                    }
+                };
+
+                for (let attempt = 0; attempt < 2; attempt++) {
+                    try {
+                        const res = await fetch(apiUrl, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+                        if (!res.ok) {
+                            const errBody = await res.text().catch(() => '');
+                            throw new Error(`HTTP ${res.status}: ${errBody.slice(0, 120)}`);
+                        }
+                        const data = await res.json();
+                        const txt = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                        const parsed = parseJsonLoose(txt);
+                        if (parsed) return parsed;
+                        throw new Error('EMPTY_JSON');
+                    } catch (err) {
+                        lastErr = err;
+                        if (attempt === 0) await new Promise(r => setTimeout(r, 900));
+                    }
+                }
+            }
+            throw lastErr || new Error('GEMINI_FAILED');
+        }
 
         function getDefaultWallets() {
             return [
@@ -1379,9 +1482,9 @@
                     time: '10:30',
                     note: 'Belanja QRIS BCA beda kategori',
                     items: [
-                        { id: 'exp_1', name: 'Kopi Kapal Api Special', qty: 1, price: 16500, headId: 'head_konsumsi', subId: 'sub_minuman' },
-                        { id: 'exp_2', name: 'Sabun Cair Lifebuoy', qty: 1, price: 24900, headId: 'head_rumah', subId: 'sub_mandi' },
-                        { id: 'exp_3', name: 'Beras Ramos 5kg', qty: 1, price: 74000, headId: 'head_dapur', subId: 'sub_sembako' }
+                        { id: 'exp_1', name: 'Kopi Kapal Api Special', qty: 1, price: 18500, discount: 2000, headId: 'head_konsumsi', subId: 'sub_minuman' },
+                        { id: 'exp_2', name: 'Sabun Cair Lifebuoy', qty: 1, price: 24900, discount: 0, headId: 'head_rumah', subId: 'sub_mandi' },
+                        { id: 'exp_3', name: 'Beras Ramos 5kg', qty: 1, price: 74000, discount: 0, headId: 'head_dapur', subId: 'sub_sembako' }
                     ]
                 },
                 {
@@ -1462,6 +1565,7 @@
             document.getElementById('app-shell').classList.remove('hidden');
             document.getElementById('header-user-badge').textContent = userObj.name;
             document.getElementById('settings-user-name').textContent = userObj.name;
+            document.getElementById('settings-gemini-api-key').value = getGeminiApiKey();
 
             initDefaultDatesAndTimes();
             populateWalletDropdowns();
@@ -1661,7 +1765,7 @@
             const iconEl = document.getElementById('toast-icon');
             msgEl.textContent = msg;
             iconEl.setAttribute('data-lucide', type === 'error' ? 'alert-circle' : 'check-circle-2');
-            iconEl.className = `w-4 h-4 shrink-0 ${type === 'error' ? 'text-rose-400' : 'text-emerald-400'}`;
+            iconEl.className = `w-4 h-4 shrink-0 ${type === 'error' ? 'text-rose-400' : 'text-teal-400'}`;
             refreshIcons();
             toast.classList.remove('toast-exit');
             toast.classList.add('toast-enter');
@@ -1758,6 +1862,17 @@
             return { gross, itemDiscount, extraDisc, totalDiscount, net, cogs, grossProfit };
         }
 
+        function getExpenseItemNet(item) {
+            const q = Number(item.qty) || 1;
+            const p = Number(item.price) || 0;
+            const d = Math.max(0, Number(item.discount) || 0);
+            return Math.max(0, (q * p) - d);
+        }
+
+        function getExpenseTxTotal(tx) {
+            return (tx.items || []).reduce((s, i) => s + getExpenseItemNet(i), 0);
+        }
+
         function computeWalletBalances() {
             const balances = {};
             wallets.forEach(w => {
@@ -1779,7 +1894,7 @@
                     const wId = tx.walletId || wallets[0]?.id;
                     if (balances[wId] !== undefined) balances[wId] += total;
                 } else {
-                    const total = (tx.items || []).reduce((s, i) => s + ((Number(i.qty) || 1) * (Number(i.price) || 0)), 0);
+                    const total = getExpenseTxTotal(tx);
                     const wId = tx.walletId || wallets[0]?.id;
                     if (balances[wId] !== undefined) balances[wId] -= total;
                 }
@@ -1839,14 +1954,15 @@
         }
 
         function setInputMode(mode) {
+            const normalizedMode = mode === 'manual' ? 'expense' : mode;
             ['sales', 'expense', 'income', 'transfer'].forEach(m => {
-                document.getElementById(`${m}-form-wrapper`).classList.toggle('hidden', m !== mode);
+                document.getElementById(`${m}-form-wrapper`).classList.toggle('hidden', m !== normalizedMode);
                 const btn = document.getElementById(`mode-btn-${m}`);
-                if (m === mode) {
+                if (m === normalizedMode) {
                     const colorMap = {
                         sales: 'text-sky-700',
                         expense: 'text-brand-700',
-                        income: 'text-emerald-700',
+                        income: 'text-teal-700',
                         transfer: 'text-amber-700'
                     };
                     btn.className = `py-2 px-1 rounded-xl text-[10px] font-bold bg-white ${colorMap[m]} shadow-xs transition flex flex-col items-center justify-center gap-0.5`;
@@ -1890,7 +2006,7 @@
         function getBadgeStyle(color) {
             const styles = {
                 indigo: 'bg-indigo-50 text-indigo-700 border-indigo-200/80',
-                emerald: 'bg-emerald-50 text-emerald-700 border-emerald-200/80',
+                emerald: 'bg-teal-50 text-teal-800 border-teal-200/80',
                 amber: 'bg-amber-50 text-amber-700 border-amber-200/80',
                 rose: 'bg-rose-50 text-rose-700 border-rose-200/80',
                 sky: 'bg-sky-50 text-sky-700 border-sky-200/80',
@@ -2176,7 +2292,7 @@
                     });
 
                     renderSalesFormItems();
-                    spinner.className = 'inline-block w-3.5 h-3.5 rounded-full bg-emerald-500';
+                    spinner.className = 'inline-block w-3.5 h-3.5 rounded-full bg-teal-500';
                     titleEl.textContent = `${salesFormItems.length} item terbaca`;
                     descEl.textContent = 'Pilih akun masuk & isi HPP/Laba bila perlu, lalu klik Simpan Jual.';
                     showToast(`Berhasil membaca ${salesFormItems.length} item penjualan!`);
@@ -2184,18 +2300,19 @@
                     throw new Error('Tidak ada item terbaca');
                 }
             } catch (err) {
+                const missingKey = String(err?.message || '').includes('API_KEY_MISSING');
                 spinner.className = 'inline-block w-3.5 h-3.5 rounded-full bg-rose-500';
-                titleEl.textContent = 'Gagal membaca foto';
-                descEl.textContent = 'Pastikan tulisan layar jelas & tidak silau.';
-                showToast('Gagal membaca foto layar kasir.', 'error');
+                titleEl.textContent = missingKey ? 'API Key Gemini belum diisi' : 'Gagal membaca foto';
+                descEl.textContent = missingKey
+                    ? 'Buka menu Akun -> isi API Key Gemini lalu Simpan.'
+                    : 'Pastikan tulisan layar jelas & tidak silau.';
+                showToast(missingKey ? 'Isi API Key Gemini di menu Akun dulu.' : 'Gagal membaca foto layar kasir.', 'error');
             } finally {
                 event.target.value = '';
             }
         }
 
         async function callGeminiSalesOCR(base64ImageData) {
-            const apiKey = "";
-            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
             const prompt = `Baca foto layar kasir iPos Profesional 5.0 Indonesia (titik '.' ribuan, koma ',' desimal).
 Ekstrak:
 - txNumber: No Transaksi
@@ -2205,68 +2322,43 @@ Ekstrak:
 - extraDiscount: Potongan nota bawah dalam Rupiah (angka)
 - items: array { code, name, qty, unitPrice, discountPercent, discountAmount }`;
 
-            const payload = {
-                contents: [{
-                    role: "user",
-                    parts: [
-                        { text: prompt },
-                        { inlineData: { mimeType: "image/jpeg", data: base64ImageData } }
-                    ]
-                }],
-                generationConfig: {
-                    responseMimeType: "application/json",
-                    responseSchema: {
-                        type: "OBJECT",
-                        properties: {
-                            txNumber: { type: "STRING" },
-                            date: { type: "STRING" },
-                            time: { type: "STRING" },
-                            customerName: { type: "STRING" },
-                            extraDiscount: { type: "NUMBER" },
-                            items: {
-                                type: "ARRAY",
-                                items: {
-                                    type: "OBJECT",
-                                    properties: {
-                                        code: { type: "STRING" },
-                                        name: { type: "STRING" },
-                                        qty: { type: "NUMBER" },
-                                        unitPrice: { type: "NUMBER" },
-                                        discountPercent: { type: "NUMBER" },
-                                        discountAmount: { type: "NUMBER" }
-                                    },
-                                    required: ["name", "qty", "unitPrice"]
-                                }
-                            }
-                        },
-                        required: ["items"]
+            const schema = {
+                type: 'OBJECT',
+                properties: {
+                    txNumber: { type: 'STRING' },
+                    date: { type: 'STRING' },
+                    time: { type: 'STRING' },
+                    customerName: { type: 'STRING' },
+                    extraDiscount: { type: 'NUMBER' },
+                    items: {
+                        type: 'ARRAY',
+                        items: {
+                            type: 'OBJECT',
+                            properties: {
+                                code: { type: 'STRING' },
+                                name: { type: 'STRING' },
+                                qty: { type: 'NUMBER' },
+                                unitPrice: { type: 'NUMBER' },
+                                discountPercent: { type: 'NUMBER' },
+                                discountAmount: { type: 'NUMBER' }
+                            },
+                            required: ['name', 'qty', 'unitPrice']
+                        }
                     }
-                }
+                },
+                required: ['items']
             };
 
-            const delays = [1000, 2000, 4000];
-            for (let i = 0; i <= delays.length; i++) {
-                try {
-                    const res = await fetch(apiUrl, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload)
-                    });
-                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                    const data = await res.json();
-                    const txt = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-                    if (txt) return JSON.parse(txt);
-                    throw new Error('Empty');
-                } catch (e) {
-                    if (i === delays.length) throw e;
-                    await new Promise(r => setTimeout(r, delays[i]));
-                }
-            }
+            return await callGeminiVisionJson(base64ImageData, prompt, schema);
         }
 
         // ==========================================
-        // 6. EXPENSE FORM (SCAN STRUK & MANUAL)
+        // 6. EXPENSE FORM (SCAN STRUK & MANUAL + POTONGAN DISKON PER ITEM)
         // ==========================================
+        function resetReceiptForm() {
+            resetExpenseForm();
+        }
+
         function resetExpenseForm() {
             editingTxId = null;
             document.getElementById('nav-input-label').textContent = 'Catat';
@@ -2286,6 +2378,7 @@ Ekstrak:
                 name: '',
                 qty: 1,
                 price: '',
+                discount: 0,
                 headId: firstHead?.id || '',
                 subId: firstSub?.id || ''
             }];
@@ -2300,6 +2393,7 @@ Ekstrak:
                 name: prefill?.name || '',
                 qty: prefill?.qty || 1,
                 price: prefill?.price !== undefined ? prefill.price : '',
+                discount: prefill?.discount !== undefined ? prefill.discount : 0,
                 headId: prefill?.headId || firstHead?.id || '',
                 subId: prefill?.subId || firstSub?.id || ''
             });
@@ -2328,15 +2422,13 @@ Ekstrak:
             expenseFormItems[idx][field] = val;
             const subEl = document.getElementById(`exp-sub-total-${idx}`);
             if (subEl) {
-                const q = Number(expenseFormItems[idx].qty) || 1;
-                const p = Number(expenseFormItems[idx].price) || 0;
-                subEl.textContent = formatRupiah(q * p);
+                subEl.textContent = formatRupiah(getExpenseItemNet(expenseFormItems[idx]));
             }
             updateExpenseGrandTotal();
         }
 
         function updateExpenseGrandTotal() {
-            const sum = expenseFormItems.reduce((acc, it) => acc + ((Number(it.qty) || 1) * (Number(it.price) || 0)), 0);
+            const sum = expenseFormItems.reduce((acc, it) => acc + getExpenseItemNet(it), 0);
             document.getElementById('form-grand-total').textContent = formatRupiah(sum);
             document.getElementById('item-count-badge').textContent = expenseFormItems.length;
         }
@@ -2348,7 +2440,8 @@ Ekstrak:
             expenseFormItems.forEach((item, idx) => {
                 const headObj = expenseAccounts.find(h => h.id === item.headId) || expenseAccounts[0];
                 const subs = headObj?.subs || [];
-                const subTotal = (Number(item.qty) || 1) * (Number(item.price) || 0);
+                const subTotal = getExpenseItemNet(item);
+                const discVal = item.discount !== undefined && item.discount !== '' ? item.discount : 0;
 
                 const headOpts = expenseAccounts.map(h => `<option value="${escapeHtml(h.id)}" ${h.id === headObj?.id ? 'selected' : ''}>${escapeHtml(h.name)}</option>`).join('');
                 const subOpts = subs.map(s => `<option value="${escapeHtml(s.id)}" ${s.id === item.subId ? 'selected' : ''}>${escapeHtml(s.name)}</option>`).join('');
@@ -2367,16 +2460,20 @@ Ekstrak:
                     </div>
                     <div>
                         <label class="block text-[10px] font-semibold text-slate-400 mb-0.5">Nama Item / Keterangan</label>
-                        <input type="text" value="${escapeHtml(item.name)}" oninput="updateExpenseFormItem(${idx}, 'name', this.value)" placeholder="Contoh: Sabun / Makan Siang" class="w-full text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 outline-none focus:border-brand-500 focus:bg-white">
+                        <input type="text" value="${escapeHtml(item.name)}" oninput="updateExpenseFormItem(${idx}, 'name', this.value)" placeholder="Contoh: Forvita Margarine / Susu / Sabun" class="w-full text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 outline-none focus:border-brand-500 focus:bg-white">
                     </div>
                     <div class="grid grid-cols-12 gap-2">
-                        <div class="col-span-4">
+                        <div class="col-span-3">
                             <label class="block text-[10px] font-semibold text-slate-400 mb-0.5">Qty</label>
                             <input type="number" min="0.01" step="any" value="${item.qty}" oninput="updateExpenseFormItem(${idx}, 'qty', this.value)" class="w-full text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl px-2 py-2 outline-none text-center">
                         </div>
-                        <div class="col-span-8">
+                        <div class="col-span-5">
                             <label class="block text-[10px] font-semibold text-slate-400 mb-0.5">Harga Satuan (Rp)</label>
                             <input type="number" min="0" value="${item.price}" oninput="updateExpenseFormItem(${idx}, 'price', this.value)" placeholder="0" class="w-full text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 outline-none">
+                        </div>
+                        <div class="col-span-4">
+                            <label class="block text-[10px] font-semibold text-amber-700 mb-0.5">Potongan / Disc</label>
+                            <input type="number" min="0" value="${discVal}" oninput="updateExpenseFormItem(${idx}, 'discount', this.value)" placeholder="0" class="w-full text-xs font-bold bg-amber-50/60 border border-amber-200/80 rounded-xl px-2.5 py-2 text-amber-900 outline-none">
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-2 pt-1 border-t border-slate-100">
@@ -2428,6 +2525,7 @@ Ekstrak:
                         name: it.name.trim() || 'Item Pengeluaran',
                         qty: Math.max(0.01, Number(it.qty) || 1),
                         price: Math.max(0, Number(it.price) || 0),
+                        discount: Math.max(0, Number(it.discount) || 0),
                         headId: headObj?.id || '',
                         subId: subObj?.id || ''
                     };
@@ -2461,10 +2559,10 @@ Ekstrak:
             box.classList.remove('hidden');
             spinner.className = 'inline-block w-3.5 h-3.5 border-2 border-brand-600 border-t-transparent rounded-full animate-spin';
             titleEl.textContent = 'Membaca struk belanja...';
-            descEl.textContent = 'Memecah item ke Head & Sub-Account.';
+            descEl.textContent = 'Mengekstrak item, harga satuan & potongan diskon.';
 
             try {
-                const base64Data = await compressImageToBase64(file, 1280, 0.82);
+                const base64Data = await compressImageToBase64(file, 1400, 0.85);
                 thumb.src = `data:image/jpeg;base64,${base64Data}`;
                 const parsed = await callGeminiReceiptOCR(base64Data);
                 if (parsed && Array.isArray(parsed.items) && parsed.items.length) {
@@ -2482,23 +2580,27 @@ Ekstrak:
                             name: it.name || 'Item Struk',
                             qty: Math.max(0.01, Number(it.qty) || 1),
                             price: Math.max(0, Number(it.unitPrice) || 0),
+                            discount: Math.max(0, Number(it.discount) || 0),
                             headId: matched.headId,
                             subId: matched.subId
                         };
                     });
                     renderExpenseFormItems();
-                    spinner.className = 'inline-block w-3.5 h-3.5 rounded-full bg-emerald-500';
+                    spinner.className = 'inline-block w-3.5 h-3.5 rounded-full bg-teal-500';
                     titleEl.textContent = `${expenseFormItems.length} item struk terbaca`;
-                    descEl.textContent = 'Periksa kategori & sumber dana, lalu Simpan.';
+                    descEl.textContent = 'Periksa kategori, diskon & sumber dana, lalu Simpan.';
                     showToast(`Struk terbaca (${expenseFormItems.length} item)!`);
                 } else {
                     throw new Error('Item kosong');
                 }
-            } catch (e) {
+            } catch (err) {
+                const missingKey = String(err?.message || '').includes('API_KEY_MISSING');
                 spinner.className = 'inline-block w-3.5 h-3.5 rounded-full bg-rose-500';
-                titleEl.textContent = 'Gagal membaca struk';
-                descEl.textContent = 'Coba foto ulang atau isi manual.';
-                showToast('Gagal memindai struk.', 'error');
+                titleEl.textContent = missingKey ? 'API Key Gemini belum diisi' : 'Gagal membaca struk';
+                descEl.textContent = missingKey
+                    ? 'Buka menu Akun -> isi API Key Gemini lalu Simpan.'
+                    : 'Coba foto lebih terang/lurus atau isi manual.';
+                showToast(missingKey ? 'Isi API Key Gemini di menu Akun dulu.' : 'Gagal memindai struk.', 'error');
             } finally {
                 event.target.value = '';
             }
@@ -2517,61 +2619,47 @@ Ekstrak:
             if (/sabun|shampo|pasta|sikat|deterjen|tisu|pel|lantai|listrik|token/.test(t)) {
                 return findSub('head_rumah', /listrik|token/.test(t) ? 'sub_listrik' : 'sub_mandi');
             }
-            if (/beras|minyak|gula|garam|telur|ayam|ikan|daging|sayur|buah|bawang|cabai/.test(t)) {
+            if (/beras|minyak|gula|garam|telur|ayam|ikan|daging|sayur|buah|bawang|cabai|margarin|margarine|forvita/.test(t)) {
                 return findSub('head_dapur', 'sub_sembako');
             }
             return findSub('head_pribadi', 'sub_lain');
         }
 
         async function callGeminiReceiptOCR(base64ImageData) {
-            const apiKey = "";
-            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-            const prompt = `Baca struk belanja Indonesia (angka ribuan pakai titik). Kembalikan JSON: store, date (YYYY-MM-DD), time (HH:MM), items [{ name, qty, unitPrice }].`;
-            const payload = {
-                contents: [{
-                    role: "user",
-                    parts: [
-                        { text: prompt },
-                        { inlineData: { mimeType: "image/jpeg", data: base64ImageData } }
-                    ]
-                }],
-                generationConfig: {
-                    responseMimeType: "application/json",
-                    responseSchema: {
-                        type: "OBJECT",
-                        properties: {
-                            store: { type: "STRING" },
-                            date: { type: "STRING" },
-                            time: { type: "STRING" },
-                            items: {
-                                type: "ARRAY",
-                                items: {
-                                    type: "OBJECT",
-                                    properties: {
-                                        name: { type: "STRING" },
-                                        qty: { type: "NUMBER" },
-                                        unitPrice: { type: "NUMBER" }
-                                    },
-                                    required: ["name", "qty", "unitPrice"]
-                                }
-                            }
-                        },
-                        required: ["items"]
+            const prompt = `Baca struk belanja minimarket/swalayan Indonesia seperti Indomaret atau Lotte Mart (titik '.' ribuan, baris minus/potongan/diskon/hemat/promo di bawah item adalah potongan diskon item tersebut dalam Rupiah positif).
+Kembalikan JSON:
+- store: nama toko (contoh: Indomaret, Lotte Mart)
+- date: YYYY-MM-DD
+- time: HH:MM
+- items: array { name, qty, unitPrice, discount } (discount = potongan/diskon Rupiah per item, 0 jika tidak ada)`;
+
+            const schema = {
+                type: 'OBJECT',
+                properties: {
+                    store: { type: 'STRING' },
+                    date: { type: 'STRING' },
+                    time: { type: 'STRING' },
+                    items: {
+                        type: 'ARRAY',
+                        items: {
+                            type: 'OBJECT',
+                            properties: {
+                                name: { type: 'STRING' },
+                                qty: { type: 'NUMBER' },
+                                unitPrice: { type: 'NUMBER' },
+                                discount: { type: 'NUMBER' }
+                            },
+                            required: ['name', 'qty', 'unitPrice']
+                        }
                     }
-                }
+                },
+                required: ['items']
             };
-            const res = await fetch(apiUrl, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload)
-            });
-            if (!res.ok) throw new Error(`HTTP ${res.status}`);
-            const data = await res.json();
-            const txt = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-            return JSON.parse(txt);
+
+            return await callGeminiVisionJson(base64ImageData, prompt, schema);
         }
 
-        function compressImageToBase64(file, maxDim = 1280, quality = 0.82) {
+        function compressImageToBase64(file, maxDim = 1400, quality = 0.85) {
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
                 reader.onload = ev => {
@@ -2691,12 +2779,12 @@ Ekstrak:
                 const subOpts = subs.map(s => `<option value="${escapeHtml(s.id)}" ${s.id === item.subId ? 'selected' : ''}>${escapeHtml(s.name)}</option>`).join('');
 
                 const div = document.createElement('div');
-                div.className = 'bg-white rounded-2xl p-3.5 border border-emerald-200/80 shadow-xs space-y-2.5';
+                div.className = 'bg-white rounded-2xl p-3.5 border border-teal-200/80 shadow-xs space-y-2.5';
                 div.innerHTML = `
                     <div class="flex items-center justify-between gap-2">
-                        <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-lg">Pemasukan #${idx + 1}</span>
+                        <span class="text-[11px] font-bold text-teal-800 bg-teal-50 px-2 py-0.5 rounded-lg">Pemasukan #${idx + 1}</span>
                         <div class="flex items-center gap-2">
-                            <span id="inc-sub-total-${idx}" class="text-xs font-extrabold text-emerald-800">${formatRupiah(subTotal)}</span>
+                            <span id="inc-sub-total-${idx}" class="text-xs font-extrabold text-teal-800">${formatRupiah(subTotal)}</span>
                             <button type="button" onclick="removeIncomeItemRow(${idx})" class="text-slate-400 hover:text-rose-500 p-1">
                                 <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                             </button>
@@ -2704,7 +2792,7 @@ Ekstrak:
                     </div>
                     <div>
                         <label class="block text-[10px] font-semibold text-slate-400 mb-0.5">Uraian Pemasukan</label>
-                        <input type="text" value="${escapeHtml(item.name)}" oninput="updateIncomeFormItem(${idx}, 'name', this.value)" placeholder="Contoh: Gaji / Honor / Transfer Masuk" class="w-full text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 outline-none focus:border-emerald-500 focus:bg-white">
+                        <input type="text" value="${escapeHtml(item.name)}" oninput="updateIncomeFormItem(${idx}, 'name', this.value)" placeholder="Contoh: Gaji / Honor / Transfer Masuk" class="w-full text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 outline-none focus:border-teal-500 focus:bg-white">
                     </div>
                     <div class="grid grid-cols-12 gap-2">
                         <div class="col-span-4">
@@ -2718,8 +2806,8 @@ Ekstrak:
                     </div>
                     <div class="grid grid-cols-2 gap-2 pt-1 border-t border-slate-100">
                         <div>
-                            <label class="block text-[10px] font-bold text-emerald-800 mb-0.5">Head Pemasukan</label>
-                            <select onchange="onIncomeHeadChange(${idx}, this.value)" class="w-full text-xs font-semibold bg-emerald-50/50 border border-emerald-200/70 rounded-xl px-2 py-2 outline-none">${headOpts}</select>
+                            <label class="block text-[10px] font-bold text-teal-800 mb-0.5">Head Pemasukan</label>
+                            <select onchange="onIncomeHeadChange(${idx}, this.value)" class="w-full text-xs font-semibold bg-teal-50/50 border border-teal-200/70 rounded-xl px-2 py-2 outline-none">${headOpts}</select>
                         </div>
                         <div>
                             <label class="block text-[10px] font-bold text-slate-600 mb-0.5">Sub-Account</label>
@@ -2909,7 +2997,6 @@ Ekstrak:
             wallets.forEach(w => { totalBal += (balances[w.id] || 0); });
             document.getElementById('dashboard-total-balance').textContent = formatRupiah(totalBal);
 
-            // Daftar 1 kolom agar nama bank (Mandiri, Bank Kalsel, dll.) tampil utuh tanpa terpotong
             const walletCardsEl = document.getElementById('dashboard-wallet-cards');
             walletCardsEl.innerHTML = wallets.map(w => {
                 const iconName = w.type === 'cash' ? 'wallet' : 'landmark';
@@ -2951,7 +3038,7 @@ Ekstrak:
                     (tx.items || []).forEach(i => { monthInc += (Number(i.qty) || 1) * (Number(i.price) || 0); });
                 } else {
                     expCount += 1;
-                    (tx.items || []).forEach(i => { monthExp += (Number(i.qty) || 1) * (Number(i.price) || 0); });
+                    monthExp += getExpenseTxTotal(tx);
                 }
             });
 
@@ -3028,8 +3115,7 @@ Ekstrak:
                     running += tot;
                     afterMap[tx.id] = running;
                 } else if (tx.txType === 'expense' && (tx.walletId || wallets[0]?.id) === walletId) {
-                    const tot = (tx.items || []).reduce((s, i) => s + ((Number(i.qty) || 1) * (Number(i.price) || 0)), 0);
-                    running -= tot;
+                    running -= getExpenseTxTotal(tx);
                     afterMap[tx.id] = running;
                 }
             });
@@ -3089,7 +3175,7 @@ Ekstrak:
                         if (isBefore) openingBal += tot;
                         if (isInPeriod) wInc += tot;
                     } else if (tx.txType === 'expense' && (tx.walletId || wallets[0]?.id) === walletFilter) {
-                        const tot = (tx.items || []).reduce((s, i) => s + ((Number(i.qty) || 1) * (Number(i.price) || 0)), 0);
+                        const tot = getExpenseTxTotal(tx);
                         if (isBefore) openingBal -= tot;
                         if (isInPeriod) wExp += tot;
                     }
@@ -3165,7 +3251,7 @@ Ekstrak:
                     } else if (tx.txType === 'income') {
                         (tx.items || []).forEach(i => { sInc += (Number(i.qty) || 1) * (Number(i.price) || 0); });
                     } else {
-                        (tx.items || []).forEach(i => { sExp += (Number(i.qty) || 1) * (Number(i.price) || 0); });
+                        sExp += getExpenseTxTotal(tx);
                     }
                 });
                 document.getElementById('history-sum-income').textContent = formatRupiah(sInc);
@@ -3209,7 +3295,7 @@ Ekstrak:
                             </div>
                             <div class="text-right shrink-0">
                                 <span class="text-xs font-extrabold text-sky-700 block">+${formatRupiah(net)}</span>
-                                <span class="text-[10px] font-bold text-emerald-600">Laba ${formatRupiah(grossProfit)}</span>
+                                <span class="text-[10px] font-bold text-teal-700">Laba ${formatRupiah(grossProfit)}</span>
                             </div>
                         </div>
                         <p class="text-[11px] text-slate-600 truncate">${escapeHtml(preview + extra)}</p>
@@ -3243,9 +3329,14 @@ Ekstrak:
             }
 
             const isIncome = tx.txType === 'income';
-            const total = (tx.items || []).reduce((s, i) => s + ((Number(i.qty) || 1) * (Number(i.price) || 0)), 0);
+            const total = isIncome
+                ? (tx.items || []).reduce((s, i) => s + ((Number(i.qty) || 1) * (Number(i.price) || 0)), 0)
+                : getExpenseTxTotal(tx);
             const wName = getWalletInfo(tx.walletId).name;
-            const preview = (tx.items || []).slice(0, 2).map(i => `${i.name} (${i.qty}x)`).join(', ');
+            const preview = (tx.items || []).slice(0, 2).map(i => {
+                const discTag = !isIncome && Number(i.discount) > 0 ? ` -disc ${formatRupiah(i.discount)}` : '';
+                return `${i.name} (${i.qty}x${discTag})`;
+            }).join(', ');
             const extra = (tx.items || []).length > 2 ? ` +${tx.items.length - 2}` : '';
 
             return `
@@ -3253,13 +3344,13 @@ Ekstrak:
                     <div class="flex items-start justify-between gap-2 mb-1">
                         <div class="min-w-0">
                             <div class="flex items-center gap-1.5 flex-wrap">
-                                <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded ${isIncome ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-700'}">${isIncome ? 'MASUK' : 'KELUAR'}</span>
+                                <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded ${isIncome ? 'bg-teal-100 text-teal-900' : 'bg-rose-100 text-rose-700'}">${isIncome ? 'MASUK' : 'KELUAR'}</span>
                                 <h4 class="text-xs font-bold text-slate-900 truncate">${escapeHtml(tx.store)}</h4>
                                 <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-700">${escapeHtml(tx.paymentMethod || 'Tunai')}</span>
                             </div>
                             <p class="text-[10px] text-slate-500 mt-0.5">${formatIndoDate(tx.date)}${timePart} • <span class="font-semibold text-slate-700">${escapeHtml(wName)}</span></p>
                         </div>
-                        <span class="text-xs font-extrabold ${isIncome ? 'text-emerald-700' : 'text-rose-700'} shrink-0">${isIncome ? '+' : '-'}${formatRupiah(total)}</span>
+                        <span class="text-xs font-extrabold ${isIncome ? 'text-teal-700' : 'text-rose-700'} shrink-0">${isIncome ? '+' : '-'}${formatRupiah(total)}</span>
                     </div>
                     <p class="text-[11px] text-slate-600 truncate">${escapeHtml(preview + extra)}</p>
                     ${runningHtml}
@@ -3293,7 +3384,7 @@ Ekstrak:
                         <div class="flex justify-between"><span class="text-slate-600">Penjualan Kotor:</span><span class="font-bold">${formatRupiah(gross)}</span></div>
                         <div class="flex justify-between"><span class="text-slate-600">Potongan / Diskon:</span><span class="font-bold text-amber-700">-${formatRupiah(totalDiscount)}</span></div>
                         <div class="flex justify-between"><span class="text-slate-600">Pokok (HPP):</span><span class="font-bold">${formatRupiah(cogs)}</span></div>
-                        <div class="flex justify-between pt-1 border-t border-sky-200"><span class="font-bold text-emerald-800">Laba Kotor / Penjualan:</span><span class="font-extrabold text-emerald-700">${formatRupiah(grossProfit)}</span></div>
+                        <div class="flex justify-between pt-1 border-t border-sky-200"><span class="font-bold text-teal-900">Laba Kotor / Penjualan:</span><span class="font-extrabold text-teal-700">${formatRupiah(grossProfit)}</span></div>
                     </div>
                 `;
 
@@ -3332,7 +3423,9 @@ Ekstrak:
                 `;
             } else {
                 const isIncome = tx.txType === 'income';
-                const total = (tx.items || []).reduce((s, i) => s + ((Number(i.qty) || 1) * (Number(i.price) || 0)), 0);
+                const total = isIncome
+                    ? (tx.items || []).reduce((s, i) => s + ((Number(i.qty) || 1) * (Number(i.price) || 0)), 0)
+                    : getExpenseTxTotal(tx);
                 document.getElementById('detail-store-name').textContent = tx.store;
                 document.getElementById('detail-date-note').textContent = `${formatIndoDate(tx.date)}${timeStr} • ${getWalletInfo(tx.walletId).name} (${tx.paymentMethod || 'Tunai'})`;
                 document.getElementById('detail-total-label').textContent = isIncome ? 'Total Pemasukan' : 'Total Pengeluaran';
@@ -3342,15 +3435,17 @@ Ekstrak:
                 listEl.innerHTML = (tx.items || []).map(it => {
                     const q = Number(it.qty) || 1;
                     const p = Number(it.price) || 0;
+                    const d = !isIncome ? Math.max(0, Number(it.discount) || 0) : 0;
+                    const lineNet = !isIncome ? getExpenseItemNet(it) : (q * p);
                     const acc = getAccountNames(it.headId, it.subId, isIncome ? 'income' : 'expense');
                     return `
                         <div class="p-2.5 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-between gap-2">
                             <div class="min-w-0">
                                 <p class="text-xs font-bold text-slate-800 truncate">${escapeHtml(it.name)}</p>
-                                <p class="text-[10px] text-slate-500">${q} x ${formatRupiah(p)}</p>
+                                <p class="text-[10px] text-slate-500">${q} x ${formatRupiah(p)}${d > 0 ? ` • Potongan -${formatRupiah(d)}` : ''}</p>
                                 <span class="inline-block mt-1 text-[10px] font-bold px-2 py-0.5 rounded-full border ${getBadgeStyle(acc.color)}">${escapeHtml(acc.headName)} • ${escapeHtml(acc.subName)}</span>
                             </div>
-                            <span class="text-xs font-extrabold text-slate-900 shrink-0">${formatRupiah(q * p)}</span>
+                            <span class="text-xs font-extrabold text-slate-900 shrink-0">${formatRupiah(lineNet)}</span>
                         </div>
                     `;
                 }).join('');
@@ -3407,7 +3502,7 @@ Ekstrak:
             document.getElementById('input-date').value = tx.date;
             document.getElementById('input-time').value = tx.time || getCurrentTimeHHMM();
             document.getElementById('input-note').value = tx.note || '';
-            expenseFormItems = (tx.items || []).map(i => ({ ...i }));
+            expenseFormItems = (tx.items || []).map(i => ({ ...i, discount: i.discount || 0 }));
             renderExpenseFormItems();
             switchTab('input');
             setInputMode('expense');
@@ -3449,7 +3544,7 @@ Ekstrak:
             reportFlowType = flow;
             ['sales', 'expense', 'income'].forEach(f => {
                 const btn = document.getElementById(`rep-flow-${f}`);
-                const activeCls = f === 'sales' ? 'bg-sky-600 text-white' : f === 'expense' ? 'bg-rose-600 text-white' : 'bg-emerald-600 text-white';
+                const activeCls = f === 'sales' ? 'bg-sky-600 text-white' : f === 'expense' ? 'bg-rose-600 text-white' : 'bg-teal-600 text-white';
                 btn.className = f === flow
                     ? `py-2 px-1.5 rounded-xl text-[11px] font-bold ${activeCls} shadow-xs transition flex items-center justify-center gap-1`
                     : 'py-2 px-1.5 rounded-xl text-[11px] font-semibold text-slate-600 transition flex items-center justify-center gap-1';
@@ -3577,7 +3672,7 @@ Ekstrak:
                     });
                 } else {
                     (tx.items || []).forEach(it => {
-                        const subTot = (Number(it.qty) || 1) * (Number(it.price) || 0);
+                        const subTot = getExpenseItemNet(it);
                         totalExp += subTot;
                         if (reportFlowType === 'expense') {
                             if (!headMap[it.headId]) headMap[it.headId] = { id: it.headId, name: 'Lainnya', color: 'slate', total: 0, subs: {} };
@@ -3595,7 +3690,7 @@ Ekstrak:
             document.getElementById('report-period-expense').textContent = formatRupiah(totalExp);
             const diffEl = document.getElementById('report-period-net');
             diffEl.textContent = (diff > 0 ? '+' : '') + formatRupiah(diff);
-            diffEl.className = `font-extrabold ${diff >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+            diffEl.className = `font-extrabold ${diff >= 0 ? 'text-teal-400' : 'text-rose-400'}`;
 
             const sortedHeads = Object.values(headMap).filter(h => h.total > 0).sort((a, b) => b.total - a.total);
             lastComputedReport = {
@@ -3629,7 +3724,7 @@ Ekstrak:
                             </div>
                             <div class="flex justify-between text-[10px] text-slate-500 mt-0.5">
                                 <span>${escapeHtml(tx.txNumber || '-')} • ${formatIndoDate(tx.date)} ${escapeHtml(tx.time || '')}</span>
-                                <span class="font-bold text-emerald-600">Laba ${formatRupiah(st.grossProfit)}</span>
+                                <span class="font-bold text-teal-700">Laba ${formatRupiah(st.grossProfit)}</span>
                             </div>
                             <p class="text-[10px] text-slate-400 mt-0.5">${escapeHtml(walletName)} • ${escapeHtml(tx.paymentMethod)}</p>
                         </div>
@@ -3646,10 +3741,10 @@ Ekstrak:
                                 <p class="text-[10px] font-bold text-sky-800 uppercase">Penjualan Bersih</p>
                                 <p class="text-sm font-extrabold text-sky-950 mt-0.5">${formatRupiah(salesStats.net)}</p>
                             </div>
-                            <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200/80">
-                                <p class="text-[10px] font-bold text-emerald-800 uppercase">Laba Penjualan</p>
-                                <p class="text-sm font-extrabold text-emerald-700 mt-0.5">${formatRupiah(salesStats.profit)}</p>
-                                <p class="text-[10px] font-semibold text-emerald-600">Margin ${margin}%</p>
+                            <div class="neon-tosca rounded-2xl p-3">
+                                <p class="text-[10px] font-bold text-teal-900 uppercase">Laba Penjualan</p>
+                                <p class="text-sm font-extrabold text-teal-950 mt-0.5">${formatRupiah(salesStats.profit)}</p>
+                                <p class="text-[10px] font-semibold text-teal-800">Margin ${margin}%</p>
                             </div>
                         </div>
                         <div class="bg-slate-50 rounded-2xl p-3 border border-slate-200/70 space-y-1 text-xs">
@@ -3811,6 +3906,8 @@ Ekstrak:
         // 12. SETTINGS, WALLETS, CATEGORIES & BACKUP
         // ==========================================
         function renderSettings() {
+            document.getElementById('settings-gemini-api-key').value = getGeminiApiKey();
+
             const balances = computeWalletBalances();
             document.getElementById('settings-wallets-container').innerHTML = wallets.map(w => `
                 <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2">
@@ -3834,7 +3931,7 @@ Ekstrak:
                 ? 'py-1.5 rounded-xl text-xs font-bold bg-white text-rose-700 shadow-xs transition'
                 : 'py-1.5 rounded-xl text-xs font-semibold text-slate-600 transition';
             document.getElementById('cat-type-btn-income').className = type === 'income'
-                ? 'py-1.5 rounded-xl text-xs font-bold bg-white text-emerald-700 shadow-xs transition'
+                ? 'py-1.5 rounded-xl text-xs font-bold bg-white text-teal-800 shadow-xs transition'
                 : 'py-1.5 rounded-xl text-xs font-semibold text-slate-600 transition';
             renderSettingsCategories();
             refreshIcons();
@@ -3910,7 +4007,7 @@ Ekstrak:
         function renderHeadColorPicker() {
             document.getElementById('head-color-picker').innerHTML = HEAD_COLORS.map(c => {
                 const active = c === selectedHeadColor ? 'ring-2 ring-offset-2 ring-brand-600 scale-110' : 'opacity-75';
-                const bg = { indigo: 'bg-indigo-500', emerald: 'bg-emerald-500', amber: 'bg-amber-500', rose: 'bg-rose-500', sky: 'bg-sky-500', purple: 'bg-purple-500' }[c];
+                const bg = { indigo: 'bg-indigo-500', emerald: 'bg-teal-500', amber: 'bg-amber-500', rose: 'bg-rose-500', sky: 'bg-sky-500', purple: 'bg-purple-500' }[c];
                 return `<button type="button" onclick="selectHeadColor('${c}')" class="w-7 h-7 rounded-full ${bg} ${active} transition"></button>`;
             }).join('');
         }
@@ -3989,11 +4086,11 @@ Ekstrak:
 
         function submitSubForm(e) {
             e.preventDefault();
-            const headId = document.getElementById('sub-parent-head-id').value;
+            const hId = document.getElementById('sub-parent-head-id').value;
             const name = document.getElementById('sub-name-input').value.trim();
             if (!name) return;
             const list = settingsCatType === 'income' ? incomeAccounts : expenseAccounts;
-            const h = list.find(x => x.id === headId);
+            const h = list.find(x => x.id === hId);
             if (h) {
                 h.subs.push({ id: generateId('sub'), name });
                 persistAccounts();
@@ -4007,7 +4104,7 @@ Ekstrak:
             const list = settingsCatType === 'income' ? incomeAccounts : expenseAccounts;
             const h = list.find(x => x.id === headId);
             if (!h || h.subs.length <= 1) {
-                showToast('Minimal 1 Sub-Account per Head.', 'error');
+                showToast('Minimal harus ada 1 Sub-Account.', 'error');
                 return;
             }
             h.subs = h.subs.filter(s => s.id !== subId);
@@ -4026,11 +4123,19 @@ Ekstrak:
 
         function closeAllModals() {
             document.getElementById('modal-backdrop').classList.add('hidden');
+            ['modal-receipt-detail', 'modal-edit-wallet-balance', 'modal-add-wallet', 'modal-head-form', 'modal-sub-form'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
         }
+
+        document.getElementById('modal-backdrop').addEventListener('click', e => {
+            if (e.target === e.currentTarget) closeAllModals();
+        });
 
         function exportBackupJSON() {
             const payload = {
                 app: 'CatatStruk',
+                exportedAt: new Date().toISOString(),
                 user: currentUser,
                 wallets,
                 expenseAccounts,
@@ -4044,7 +4149,7 @@ Ekstrak:
             a.download = `catatstruk-backup-${new Date().toISOString().split('T')[0]}.json`;
             a.click();
             URL.revokeObjectURL(url);
-            showToast('Backup JSON diunduh.');
+            showToast('Backup JSON berhasil diunduh.');
         }
 
         function importBackupJSON(event) {
@@ -4065,7 +4170,7 @@ Ekstrak:
                     renderSettings();
                     showToast('Data berhasil dipulihkan!');
                 } catch (err) {
-                    showToast('File JSON tidak valid.', 'error');
+                    showToast('File backup JSON tidak valid.', 'error');
                 }
             };
             reader.readAsText(file);
@@ -4073,62 +4178,79 @@ Ekstrak:
         }
 
         function exportAllTransactionsCSV() {
-            const rows = [['ID', 'Jenis', 'Tanggal', 'Jam', 'Akun', 'Metode', 'Pihak/Toko', 'Item', 'Qty', 'Harga', 'Total']];
+            const rows = [
+                ['ID', 'Tipe', 'No. Transaksi', 'Pelanggan/Toko/Sumber', 'Tanggal', 'Jam', 'Akun', 'Metode', 'Item/Kode', 'Qty', 'Harga', 'Diskon', 'Subtotal', 'HPP', 'Laba', 'Catatan']
+            ];
             receipts.forEach(tx => {
                 if (tx.txType === 'transfer') {
                     rows.push([
                         tx.id,
-                        'Mutasi/Tarik Tunai',
+                        'MUTASI',
+                        '',
+                        `"${getWalletInfo(tx.fromWalletId).name} -> ${getWalletInfo(tx.toWalletId).name}"`,
                         tx.date,
                         tx.time || '',
-                        `"${getWalletInfo(tx.fromWalletId).name} -> ${getWalletInfo(tx.toWalletId).name}"`,
+                        `"${getWalletInfo(tx.fromWalletId).name}"`,
                         'Mutasi',
-                        `"${(tx.note || '').replace(/"/g, '""')}"`,
-                        'Transfer/Tarik',
+                        '"Tarik Tunai / Transfer"',
                         1,
                         tx.amount || 0,
-                        tx.amount || 0
+                        0,
+                        tx.amount || 0,
+                        0,
+                        0,
+                        `"${(tx.note || '').replace(/"/g, '""')}"`
                     ]);
                 } else if (tx.txType === 'sales') {
-                    const wName = getWalletInfo(tx.walletId).name;
+                    const st = getSalesTotals(tx);
                     (tx.items || []).forEach(it => {
-                        const tot = Math.max(0, ((Number(it.qty) || 1) * (Number(it.price) || 0)) - (Number(it.discount) || 0));
+                        const lineNet = Math.max(0, ((Number(it.qty) || 1) * (Number(it.price) || 0)) - (Number(it.discount) || 0));
                         rows.push([
-                            tx.txNumber || tx.id,
-                            'Penjualan Toko',
+                            tx.id,
+                            'PENJUALAN',
+                            `"${tx.txNumber || ''}"`,
+                            `"${(tx.customerName || '').replace(/"/g, '""')}"`,
                             tx.date,
                             tx.time || '',
-                            `"${wName}"`,
+                            `"${getWalletInfo(tx.walletId).name}"`,
                             `"${tx.paymentMethod || ''}"`,
-                            `"${(tx.customerName || '').replace(/"/g, '""')}"`,
-                            `"${(it.code ? '[' + it.code + '] ' : '') + (it.name || '').replace(/"/g, '""')}"`,
-                            it.qty,
-                            it.price,
-                            tot
+                            `"${it.code ? '[' + it.code + '] ' : ''}${(it.name || '').replace(/"/g, '""')}"`,
+                            it.qty || 1,
+                            it.price || 0,
+                            it.discount || 0,
+                            lineNet,
+                            st.cogs,
+                            st.grossProfit,
+                            `"${(tx.note || '').replace(/"/g, '""')}"`
                         ]);
                     });
                 } else {
-                    const wName = getWalletInfo(tx.walletId).name;
-                    const jenis = tx.txType === 'income' ? 'Pemasukan' : 'Pengeluaran';
+                    const isInc = tx.txType === 'income';
                     (tx.items || []).forEach(it => {
-                        const tot = (Number(it.qty) || 1) * (Number(it.price) || 0);
+                        const d = !isInc ? (Number(it.discount) || 0) : 0;
+                        const sub = !isInc ? getExpenseItemNet(it) : ((Number(it.qty) || 1) * (Number(it.price) || 0));
                         rows.push([
                             tx.id,
-                            jenis,
+                            isInc ? 'PEMASUKAN' : 'PENGELUARAN',
+                            '',
+                            `"${(tx.store || '').replace(/"/g, '""')}"`,
                             tx.date,
                             tx.time || '',
-                            `"${wName}"`,
+                            `"${getWalletInfo(tx.walletId).name}"`,
                             `"${tx.paymentMethod || ''}"`,
-                            `"${(tx.store || '').replace(/"/g, '""')}"`,
                             `"${(it.name || '').replace(/"/g, '""')}"`,
-                            it.qty,
-                            it.price,
-                            tot
+                            it.qty || 1,
+                            it.price || 0,
+                            d,
+                            sub,
+                            0,
+                            0,
+                            `"${(tx.note || '').replace(/"/g, '""')}"`
                         ]);
                     });
                 }
             });
-            downloadCsvRows(rows, `catatstruk-semua-${new Date().toISOString().split('T')[0]}.csv`);
+            downloadCsvRows(rows, `semua-transaksi-${new Date().toISOString().split('T')[0]}.csv`);
             showToast('Semua transaksi diekspor ke CSV.');
         }
 
@@ -4146,30 +4268,28 @@ Ekstrak:
         }
 
         // ==========================================
-        // 13. INITIALIZATION
+        // 13. BOOTSTRAP & PWA SERVICE WORKER
         // ==========================================
-        
+        (function bootApp() {
+            renderSavedProfilesOnLogin();
+            try {
+                const rawSession = localStorage.getItem(SESSION_KEY);
+                if (rawSession) {
+                    const sess = JSON.parse(rawSession);
+                    if (sess && sess.id && sess.name) {
+                        activateUserSession(sess);
+                        return;
+                    }
+                }
+            } catch (e) {}
+            refreshIcons();
+        })();
+
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
                 navigator.serviceWorker.register('./sw.js').catch(() => {});
             });
         }
-
-        window.addEventListener('DOMContentLoaded', () => {
-            try {
-                const rawSession = localStorage.getItem(SESSION_KEY);
-                if (rawSession) {
-                    const parsed = JSON.parse(rawSession);
-                    if (parsed && parsed.id && parsed.name) {
-                        activateUserSession(parsed);
-                        return;
-                    }
-                }
-            } catch (e) {}
-
-            renderSavedProfilesOnLogin();
-            refreshIcons();
-        });
     </script>
 </body>
 </html>
