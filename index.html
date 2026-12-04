@@ -1,8 +1,18 @@
+```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Dukungan PWA & Instalasi di HP (Android & iOS) -->
+    <meta name="theme-color" content="#0f172a">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="CatatStruk">
+    <link id="pwa-manifest-link" rel="manifest" href="about:blank">
+    <link id="pwa-apple-icon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%234f46e5'/%3E%3Ctext x='90' y='112' font-size='76' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'%3ECS%3C/text%3E%3C/svg%3E">
+
     <title>CatatStruk - Kas &amp; Transaksi</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -77,6 +87,35 @@
         .store-dropdown-neon option {
             background-color: #090d16;
             color: #4ade80;
+        }
+
+        /* Efek neon glow terang di Dashboard */
+        .dash-neon-balance-card {
+            box-shadow:
+                0 0 16px rgba(99, 102, 241, 0.45),
+                0 0 34px rgba(14, 165, 233, 0.25),
+                0 12px 24px -10px rgba(15, 23, 42, 0.55);
+        }
+
+        .dash-neon-income-box {
+            box-shadow:
+                0 0 12px rgba(45, 212, 191, 0.5),
+                0 0 24px rgba(20, 184, 166, 0.25),
+                inset 0 0 10px rgba(45, 212, 191, 0.22);
+        }
+
+        .dash-neon-expense-box {
+            box-shadow:
+                0 0 12px rgba(251, 113, 133, 0.5),
+                0 0 24px rgba(244, 63, 94, 0.25),
+                inset 0 0 10px rgba(251, 113, 133, 0.22);
+        }
+
+        .dash-neon-sales-card {
+            box-shadow:
+                0 0 16px rgba(56, 189, 248, 0.45),
+                0 0 32px rgba(14, 165, 233, 0.24),
+                0 10px 22px -10px rgba(2, 132, 199, 0.45);
         }
 
         /* Efek neon glow terang khusus kotak Total Pemasukan (Hijau) di Laporan */
@@ -202,6 +241,10 @@
                     </div>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" id="pwa-install-header-btn" onclick="triggerInstallPWA()" class="hidden bg-brand-600 hover:bg-brand-700 text-white text-[10px] font-bold px-2.5 py-1.5 rounded-xl flex items-center gap-1 transition active:scale-95" title="Instal Aplikasi di HP">
+                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                        <span>Instal</span>
+                    </button>
                     <span id="header-user-badge" class="text-[11px] font-bold bg-brand-50 text-brand-700 border border-brand-200/80 px-2.5 py-1 rounded-full max-w-[110px] truncate">Pengguna</span>
                     <button type="button" onclick="switchTab('settings')" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 transition" title="Pengaturan">
                         <i data-lucide="settings" class="w-4 h-4"></i>
@@ -214,7 +257,7 @@
                 <!-- ================= TAB 1: BERANDA (DASHBOARD) ================= -->
                 <section id="view-dashboard" class="space-y-4">
                     <!-- Kartu Total Saldo & Saldo Per Akun -->
-                    <div class="bg-gradient-to-br from-slate-900 via-brand-900 to-slate-900 text-white rounded-3xl p-4 shadow-lg space-y-3">
+                    <div class="dash-neon-balance-card bg-gradient-to-br from-slate-900 via-brand-900 to-slate-900 text-white rounded-3xl p-4 space-y-3 border border-sky-400/40">
                         <div class="flex items-start justify-between gap-2">
                             <div>
                                 <p class="text-[11px] font-semibold uppercase tracking-wider text-sky-300">Total Saldo Gabungan</p>
@@ -236,12 +279,12 @@
                             <button type="button" onclick="switchTab('reports')" class="text-[11px] font-bold text-brand-600 hover:underline">Lihat Laporan</button>
                         </div>
                         <div class="grid grid-cols-2 gap-2.5">
-                            <div class="p-3 rounded-2xl bg-teal-50/80 border border-teal-200/80">
+                            <div class="dash-neon-income-box p-3 rounded-2xl bg-teal-50/90 border border-teal-300">
                                 <p class="text-[10px] font-bold uppercase text-teal-800">Pemasukan</p>
                                 <p id="dashboard-total-income" class="text-sm font-extrabold text-teal-950 tabular-nums mt-1 truncate">Rp 0</p>
                                 <p id="dashboard-income-count" class="text-[10px] text-teal-700 mt-0.5">0 transaksi</p>
                             </div>
-                            <div class="p-3 rounded-2xl bg-rose-50/80 border border-rose-200/80">
+                            <div class="dash-neon-expense-box p-3 rounded-2xl bg-rose-50/90 border border-rose-300">
                                 <p class="text-[10px] font-bold uppercase text-rose-800">Pengeluaran</p>
                                 <p id="dashboard-total-expense" class="text-sm font-extrabold text-rose-950 tabular-nums mt-1 truncate">Rp 0</p>
                                 <p id="dashboard-expense-count" class="text-[10px] text-rose-700 mt-0.5">0 transaksi</p>
@@ -250,7 +293,7 @@
                     </div>
 
                     <!-- Kartu Penjualan Toko -->
-                    <div class="bg-slate-900 text-white rounded-3xl p-4 shadow-md space-y-3 border border-sky-500/30">
+                    <div class="dash-neon-sales-card bg-slate-900 text-white rounded-3xl p-4 space-y-3 border border-sky-400/50">
                         <div class="flex items-center justify-between gap-2 flex-wrap">
                             <div>
                                 <div class="flex items-center gap-1.5">
@@ -267,14 +310,14 @@
                         </div>
 
                         <div class="grid grid-cols-2 gap-2.5">
-                            <div class="bg-sky-950/90 border border-sky-400/50 rounded-2xl p-3">
+                            <div class="bg-sky-950/90 border border-sky-400/60 rounded-2xl p-3 shadow-[0_0_14px_rgba(56,189,248,0.3)]">
                                 <div class="flex items-center justify-between">
                                     <span class="text-[10px] font-bold text-sky-300 uppercase">Penjualan Bersih</span>
                                     <span id="dash-sales-count" class="text-[10px] font-bold text-sky-200">0 nota</span>
                                 </div>
                                 <p id="dash-sales-net" class="text-base font-extrabold text-white tabular-nums mt-1">Rp 0</p>
                             </div>
-                            <div class="bg-teal-950/90 border border-teal-400/50 rounded-2xl p-3">
+                            <div class="bg-teal-950/90 border border-teal-400/60 rounded-2xl p-3 shadow-[0_0_14px_rgba(45,212,191,0.3)]">
                                 <div class="flex items-center justify-between">
                                     <span class="text-[10px] font-bold text-teal-300 uppercase">Laba Penjualan</span>
                                     <span id="dash-sales-margin" class="text-[10px] font-bold text-teal-200">Margin 0.0%</span>
@@ -898,7 +941,7 @@
                             <select id="rep-year-select" onchange="renderReports()" class="w-full text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 outline-none"></select>
                         </div>
 
-                        <div id="rep-selector-custom" class="hidden grid grid-cols-2 gap-2">
+                        <div id="rep-selector-custom" class="hidden grid-cols-2 gap-2">
                             <div>
                                 <label for="rep-custom-start" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Dari Tanggal</label>
                                 <input type="date" id="rep-custom-start" onchange="renderReports()" class="w-full text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 outline-none">
@@ -916,7 +959,7 @@
                     </div>
 
                     <!-- Ringkasan Periode dengan Neon Glow Terang -->
-                    <div class="bg-slate-950 text-white rounded-3xl p-4 shadow-xl space-y-3 border border-slate-800">
+                    <div class="bg-slate-950 text-white rounded-3xl p-4 shadow-xl space-y-3 border border-sky-400/35">
                         <div class="flex items-center justify-between gap-2">
                             <p class="text-[11px] text-slate-300 font-medium truncate" id="report-summary-subtitle">Periode Laporan</p>
                             <div class="flex items-center gap-1.5 shrink-0">
@@ -982,6 +1025,22 @@
 
                 <!-- ================= TAB 5: AKUN & PENGATURAN ================= -->
                 <section id="view-settings" class="hidden space-y-4">
+                    <!-- Instal Aplikasi ke HP (PWA) -->
+                    <div class="neon-cyan-card rounded-3xl p-4 text-white space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <div>
+                                <h2 class="text-xs font-extrabold neon-cyan-text uppercase tracking-wider flex items-center gap-1.5">
+                                    <i data-lucide="smartphone" class="w-4 h-4 text-sky-300"></i>
+                                    <span>Instal Aplikasi di HP</span>
+                                </h2>
+                                <p id="pwa-install-status" class="text-[11px] text-sky-100/85 mt-0.5">Tambahkan CatatStruk ke layar utama HP agar tampil layar penuh seperti aplikasi.</p>
+                            </div>
+                            <button type="button" id="pwa-install-settings-btn" onclick="triggerInstallPWA()" class="bg-sky-400 hover:bg-sky-300 text-slate-950 font-extrabold text-xs px-3.5 py-2 rounded-xl shrink-0 transition active:scale-95">
+                                Instal HP
+                            </button>
+                        </div>
+                    </div>
+
                     <!-- Profil & Logout -->
                     <div class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-sm flex items-center justify-between gap-3">
                         <div class="min-w-0">
@@ -1225,6 +1284,112 @@
 
     <script>
         // ==========================================
+        // 0. PWA MANIFEST & SERVICE WORKER (BLOB URL)
+        // ==========================================
+        let deferredInstallPrompt = null;
+
+        function setupInlinePWA() {
+            try {
+                const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#4f46e5"/><circle cx="395" cy="118" r="44" fill="#38bdf8" opacity="0.35"/><text x="256" y="304" font-family="Inter,Arial,sans-serif" font-size="196" font-weight="800" fill="#ffffff" text-anchor="middle">CS</text></svg>`;
+                const iconBlobUrl = URL.createObjectURL(new Blob([iconSvg], { type: 'image/svg+xml' }));
+
+                const manifestObj = {
+                    name: 'CatatStruk - Kas & Transaksi',
+                    short_name: 'CatatStruk',
+                    description: 'Catat kas, rekening, penjualan toko, pengeluaran, dan laporan keuangan.',
+                    start_url: './',
+                    scope: './',
+                    display: 'standalone',
+                    orientation: 'portrait',
+                    background_color: '#0f172a',
+                    theme_color: '#0f172a',
+                    icons: [
+                        { src: iconBlobUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+                        { src: iconBlobUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+                    ]
+                };
+
+                const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+                const manifestUrl = URL.createObjectURL(manifestBlob);
+                const manifestLink = document.getElementById('pwa-manifest-link');
+                if (manifestLink) manifestLink.setAttribute('href', manifestUrl);
+
+                if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+                    const swCode = `
+                        const CACHE_NAME = 'catatstruk-pwa-v1';
+                        self.addEventListener('install', event => {
+                            self.skipWaiting();
+                            event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(['./']).catch(() => {})));
+                        });
+                        self.addEventListener('activate', event => {
+                            event.waitUntil(self.clients.claim());
+                        });
+                        self.addEventListener('fetch', event => {
+                            if (event.request.method !== 'GET') return;
+                            event.respondWith(
+                                fetch(event.request).catch(() => caches.match(event.request))
+                            );
+                        });
+                    `;
+                    const swBlob = new Blob([swCode], { type: 'application/javascript' });
+                    const swUrl = URL.createObjectURL(swBlob);
+                    navigator.serviceWorker.register(swUrl).catch(() => {});
+                }
+            } catch (e) {
+                // Abaikan jika lingkungan preview membatasi Blob URL
+            }
+        }
+
+        function updateInstallButtonsUI() {
+            const headerBtn = document.getElementById('pwa-install-header-btn');
+            const statusText = document.getElementById('pwa-install-status');
+            const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+            if (isStandalone) {
+                if (headerBtn) headerBtn.classList.add('hidden');
+                if (statusText) statusText.textContent = 'CatatStruk sudah terinstal dan berjalan dalam mode aplikasi layar penuh.';
+                return;
+            }
+
+            if (deferredInstallPrompt && headerBtn) {
+                headerBtn.classList.remove('hidden');
+            }
+            if (statusText) {
+                statusText.textContent = deferredInstallPrompt
+                    ? 'Siap diinstal langsung ke layar utama HP Anda.'
+                    : 'Di Android (Chrome): menu titik tiga (⋮) > "Instal aplikasi". Di iPhone (Safari): tombol Bagikan > "Tambah ke Layar Utama".';
+            }
+            refreshIcons();
+        }
+
+        function triggerInstallPWA() {
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                deferredInstallPrompt.userChoice.then(choice => {
+                    if (choice && choice.outcome === 'accepted') {
+                        showToast('CatatStruk sedang ditambahkan ke HP Anda!');
+                    }
+                    deferredInstallPrompt = null;
+                    updateInstallButtonsUI();
+                }).catch(() => {});
+                return;
+            }
+            showToast('Gunakan menu browser HP > "Tambahkan ke Layar Utama" / "Instal aplikasi".');
+        }
+
+        window.addEventListener('beforeinstallprompt', e => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+            updateInstallButtonsUI();
+        });
+
+        window.addEventListener('appinstalled', () => {
+            deferredInstallPrompt = null;
+            updateInstallButtonsUI();
+            showToast('CatatStruk berhasil diinstal di HP!');
+        });
+
+        // ==========================================
         // 1. STORAGE KEYS & DEFAULT DATA
         // ==========================================
         const AUTH_USERS_KEY = 'catatstruk_users_v1';
@@ -1439,6 +1604,7 @@
             resetExpenseForm();
             resetIncomeForm();
             resetTransferForm();
+            updateInstallButtonsUI();
             switchTab('dashboard');
             refreshIcons();
         }
@@ -2867,7 +3033,7 @@
             walletCardsEl.innerHTML = wallets.map(w => {
                 const iconName = w.type === 'cash' ? 'wallet' : 'landmark';
                 return `
-                    <button type="button" onclick="openWalletHistory('${escapeHtml(w.id)}')" class="w-full bg-white/10 hover:bg-white/15 border border-white/10 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-3 text-left transition active:scale-[0.99]">
+                    <button type="button" onclick="openWalletHistory('${escapeHtml(w.id)}')" class="w-full bg-white/10 hover:bg-white/15 border border-sky-300/20 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-3 text-left transition active:scale-[0.99]">
                         <div class="flex items-center gap-2.5 min-w-0">
                             <div class="w-8 h-8 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
                                 <i data-lucide="${iconName}" class="w-4 h-4 text-sky-200"></i>
@@ -3838,6 +4004,7 @@
         // 12. SETTINGS, WALLETS, CATEGORIES & BACKUP
         // ==========================================
         function renderSettings() {
+            updateInstallButtonsUI();
             const balances = computeWalletBalances();
             document.getElementById('settings-wallets-container').innerHTML = wallets.map(w => `
                 <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2">
@@ -3875,15 +4042,15 @@
                         <span class="text-xs font-extrabold px-2.5 py-1 rounded-xl border ${getBadgeStyle(h.color)}">${escapeHtml(h.name)}</span>
                         <div class="flex items-center gap-1">
                             <button type="button" onclick="openAddSubModal('${escapeHtml(h.id)}')" class="bg-white hover:bg-brand-50 text-brand-700 border border-slate-200 text-[10px] font-bold px-2 py-1 rounded-lg">+ Sub</button>
-                            <button type="button" onclick="openEditHeadModal('${escapeHtml(h.id)}')" class="p-1.5 text-slate-500 hover:text-brand-600"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
-                            <button type="button" onclick="deleteHeadAccount('${escapeHtml(h.id)}')" class="p-1.5 text-slate-500 hover:text-rose-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                            <button type="button" onclick="openEditHeadModal('${escapeHtml(h.id)}')" class="p-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-600 border border-slate-200"><i data-lucide="pencil" class="w-3 h-3"></i></button>
+                            <button type="button" onclick="deleteHead('${escapeHtml(h.id)}')" class="p-1.5 rounded-lg bg-white hover:bg-rose-50 text-rose-500 border border-slate-200"><i data-lucide="trash-2" class="w-3 h-3"></i></button>
                         </div>
                     </div>
-                    <div class="flex flex-wrap gap-1.5">
+                    <div class="flex flex-wrap gap-1.5 pt-1">
                         ${(h.subs || []).map(s => `
-                            <span class="inline-flex items-center gap-1 text-[11px] font-medium bg-white border border-slate-200 text-slate-700 px-2.5 py-1 rounded-xl">
+                            <span class="inline-flex items-center gap-1 text-[11px] font-semibold bg-white border border-slate-200/90 text-slate-700 px-2.5 py-1 rounded-xl">
                                 ${escapeHtml(s.name)}
-                                <button type="button" onclick="deleteSubAccount('${escapeHtml(h.id)}', '${escapeHtml(s.id)}')" class="text-slate-400 hover:text-rose-500 ml-0.5">&times;</button>
+                                <button type="button" onclick="deleteSub('${escapeHtml(h.id)}', '${escapeHtml(s.id)}')" class="text-slate-400 hover:text-rose-500 ml-0.5">&times;</button>
                             </span>
                         `).join('')}
                     </div>
@@ -3891,10 +4058,10 @@
             `).join('');
         }
 
-        function openEditWalletBalance(wId) {
-            const w = getWalletInfo(wId);
+        function openEditWalletBalance(walletId) {
+            const w = getWalletInfo(walletId);
             document.getElementById('edit-wallet-id').value = w.id;
-            document.getElementById('wallet-balance-modal-title').textContent = `Saldo Awal • ${w.name}`;
+            document.getElementById('wallet-balance-modal-title').textContent = `Saldo Awal ${w.name}`;
             document.getElementById('edit-wallet-initial').value = w.initialBalance || 0;
             openModal('modal-edit-wallet-balance');
         }
@@ -3903,15 +4070,14 @@
             event.preventDefault();
             const wId = document.getElementById('edit-wallet-id').value;
             const val = Number(document.getElementById('edit-wallet-initial').value) || 0;
-            const w = wallets.find(x => x.id === wId);
-            if (w) {
-                w.initialBalance = val;
+            const idx = wallets.findIndex(w => w.id === wId);
+            if (idx !== -1) {
+                wallets[idx].initialBalance = val;
                 persistWallets();
                 populateWalletDropdowns();
                 renderSettings();
-                renderDashboard();
                 closeAllModals();
-                showToast(`Saldo awal ${w.name} diperbarui.`);
+                showToast('Saldo awal akun diperbarui.');
             }
         }
 
@@ -3926,35 +4092,34 @@
             event.preventDefault();
             const name = document.getElementById('new-wallet-name').value.trim();
             const type = document.getElementById('new-wallet-type').value;
-            const initialBalance = Number(document.getElementById('new-wallet-balance').value) || 0;
+            const bal = Number(document.getElementById('new-wallet-balance').value) || 0;
             if (!name) return;
             wallets.push({
                 id: generateId('w'),
                 name,
                 type,
-                initialBalance,
+                initialBalance: bal,
                 color: type === 'cash' ? 'emerald' : 'indigo'
             });
             persistWallets();
             populateWalletDropdowns();
             renderSettings();
-            renderDashboard();
             closeAllModals();
             showToast(`Akun "${name}" ditambahkan.`);
         }
 
         function renderHeadColorPicker() {
             const picker = document.getElementById('head-color-picker');
-            const dots = {
+            const bgMap = {
                 indigo: 'bg-indigo-500',
-                emerald: 'bg-emerald-500',
+                emerald: 'bg-teal-500',
                 amber: 'bg-amber-500',
                 rose: 'bg-rose-500',
                 sky: 'bg-sky-500',
                 purple: 'bg-purple-500'
             };
             picker.innerHTML = HEAD_COLORS.map(c => `
-                <button type="button" onclick="selectHeadColor('${c}')" class="w-7 h-7 rounded-full ${dots[c]} ${selectedHeadColor === c ? 'ring-2 ring-offset-2 ring-slate-900 scale-110' : 'opacity-75'} transition"></button>
+                <button type="button" onclick="selectHeadColor('${c}')" class="w-7 h-7 rounded-full ${bgMap[c]} ${selectedHeadColor === c ? 'ring-2 ring-offset-2 ring-slate-900 scale-110' : 'opacity-70'} transition"></button>
             `).join('');
         }
 
@@ -3967,7 +4132,7 @@
             document.getElementById('edit-head-id').value = '';
             document.getElementById('head-modal-title').textContent = settingsCatType === 'income' ? 'Head Pemasukan Baru' : 'Head Pengeluaran Baru';
             document.getElementById('head-name-input').value = '';
-            selectedHeadColor = 'indigo';
+            selectedHeadColor = settingsCatType === 'income' ? 'emerald' : 'indigo';
             renderHeadColorPicker();
             openModal('modal-head-form');
         }
@@ -3991,34 +4156,49 @@
             if (!name) return;
             const list = settingsCatType === 'income' ? incomeAccounts : expenseAccounts;
             if (editId) {
-                const h = list.find(x => x.id === editId);
-                if (h) { h.name = name; h.color = selectedHeadColor; }
+                const idx = list.findIndex(x => x.id === editId);
+                if (idx !== -1) {
+                    list[idx].name = name;
+                    list[idx].color = selectedHeadColor;
+                }
             } else {
-                list.push({ id: generateId('head'), name, color: selectedHeadColor, subs: [{ id: generateId('sub'), name: 'Umum' }] });
+                list.push({
+                    id: generateId(settingsCatType === 'income' ? 'inc_h' : 'head'),
+                    name,
+                    color: selectedHeadColor,
+                    subs: [{ id: generateId('sub'), name: 'Umum' }]
+                });
             }
             persistAccounts();
             renderSettingsCategories();
             renderExpenseFormItems();
             renderIncomeFormItems();
             closeAllModals();
-            showToast('Head Account disimpan.');
+            showToast('Head Account tersimpan.');
+            refreshIcons();
         }
 
-        function deleteHeadAccount(headId) {
+        function deleteHead(headId) {
             const list = settingsCatType === 'income' ? incomeAccounts : expenseAccounts;
-            if (list.length <= 1) { showToast('Minimal harus ada 1 Head Account.', 'error'); return; }
-            if (settingsCatType === 'income') incomeAccounts = incomeAccounts.filter(h => h.id !== headId);
-            else expenseAccounts = expenseAccounts.filter(h => h.id !== headId);
+            if (list.length <= 1) {
+                showToast('Minimal harus ada 1 Head Account.', 'error');
+                return;
+            }
+            if (settingsCatType === 'income') {
+                incomeAccounts = incomeAccounts.filter(h => h.id !== headId);
+            } else {
+                expenseAccounts = expenseAccounts.filter(h => h.id !== headId);
+            }
             persistAccounts();
             renderSettingsCategories();
             renderExpenseFormItems();
             renderIncomeFormItems();
             showToast('Head Account dihapus.');
+            refreshIcons();
         }
 
         function openAddSubModal(headId) {
             document.getElementById('sub-parent-head-id').value = headId;
-            document.getElementById('sub-modal-title').textContent = 'Tambah Sub-Account';
             document.getElementById('sub-name-input').value = '';
             openModal('modal-sub-form');
         }
@@ -4037,21 +4217,25 @@
                 renderExpenseFormItems();
                 renderIncomeFormItems();
                 closeAllModals();
-                showToast('Sub-Account ditambahkan.');
+                showToast(`Sub-Account "${name}" ditambahkan.`);
+                refreshIcons();
             }
         }
 
-        function deleteSubAccount(headId, subId) {
+        function deleteSub(headId, subId) {
             const list = settingsCatType === 'income' ? incomeAccounts : expenseAccounts;
             const h = list.find(x => x.id === headId);
-            if (!h) return;
-            if (h.subs.length <= 1) { showToast('Minimal harus ada 1 Sub-Account.', 'error'); return; }
+            if (!h || h.subs.length <= 1) {
+                showToast('Minimal harus ada 1 Sub-Account.', 'error');
+                return;
+            }
             h.subs = h.subs.filter(s => s.id !== subId);
             persistAccounts();
             renderSettingsCategories();
             renderExpenseFormItems();
             renderIncomeFormItems();
             showToast('Sub-Account dihapus.');
+            refreshIcons();
         }
 
         function openModal(modalId) {
@@ -4059,20 +4243,21 @@
             ['modal-receipt-detail', 'modal-edit-wallet-balance', 'modal-add-wallet', 'modal-head-form', 'modal-sub-form'].forEach(id => {
                 document.getElementById(id).classList.toggle('hidden', id !== modalId);
             });
-            refreshIcons();
         }
 
         function closeAllModals() {
             cancelDeleteConfirm();
             document.getElementById('modal-backdrop').classList.add('hidden');
+            ['modal-receipt-detail', 'modal-edit-wallet-balance', 'modal-add-wallet', 'modal-head-form', 'modal-sub-form'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
         }
 
         function exportBackupJSON() {
             const payload = {
                 app: 'CatatStruk',
-                version: 6,
-                exportedAt: new Date().toISOString(),
                 user: currentUser,
+                exportedAt: new Date().toISOString(),
                 wallets,
                 expenseAccounts,
                 incomeAccounts,
@@ -4084,19 +4269,19 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `catatstruk-backup-${new Date().toISOString().split('T')[0]}.json`;
+            a.download = `catatstruk-backup-${(currentUser?.name || 'user').toLowerCase()}-${new Date().toISOString().slice(0, 10)}.json`;
             a.click();
             URL.revokeObjectURL(url);
             showToast('Backup JSON berhasil diunduh.');
         }
 
         function importBackupJSON(event) {
-            const file = event.target.files?.[0];
+            const file = event.target.files[0];
             if (!file) return;
             const reader = new FileReader();
-            reader.onload = ev => {
+            reader.onload = e => {
                 try {
-                    const data = JSON.parse(ev.target.result);
+                    const data = JSON.parse(e.target.result);
                     if (!Array.isArray(data.receipts)) throw new Error('Format tidak valid');
                     receipts = data.receipts;
                     if (Array.isArray(data.wallets) && data.wallets.length) wallets = data.wallets;
@@ -4110,14 +4295,14 @@
                     persistReceipts();
                     persistStores();
                     persistMonthlyBills();
-
                     populateWalletDropdowns();
                     populateStoreDropdown();
                     renderMonthlyBillsMemo();
-                    populateYearSelectors(new Date().getFullYear());
+                    renderExpenseFormItems();
+                    renderIncomeFormItems();
                     renderSettings();
                     renderDashboard();
-                    showToast('Data berhasil di-restore!');
+                    showToast('Data berhasil dipulihkan dari backup!');
                 } catch (err) {
                     showToast('File backup JSON tidak valid.', 'error');
                 }
@@ -4127,106 +4312,74 @@
         }
 
         function exportAllTransactionsCSV() {
-            const rows = [
-                ['ID', 'Tanggal', 'Jam', 'Tipe', 'Akun', 'Metode Bayar', 'Toko / Pelanggan / Sumber', 'Item / Keterangan', 'Qty', 'Harga', 'Potongan', 'Admin', 'Nominal Bersih', 'Laba Penjualan', 'Head Account', 'Sub-Account']
-            ];
+            const rows = [['Tipe', 'Akun', 'Metode / Arah', 'Tanggal', 'Jam', 'Nama / Pelanggan / Keterangan', 'Item', 'Nominal (Rp)']];
             receipts.forEach(tx => {
                 if (tx.txType === 'transfer') {
                     rows.push([
-                        tx.id,
+                        'MUTASI',
+                        `"${getWalletInfo(tx.fromWalletId).name}"`,
+                        `"Ke ${getWalletInfo(tx.toWalletId).name}"`,
                         tx.date,
                         tx.time || '',
-                        'MUTASI',
-                        `"${getWalletInfo(tx.fromWalletId).name} -> ${getWalletInfo(tx.toWalletId).name}"`,
-                        '"Mutasi / Tarik Tunai"',
-                        '"Mutasi Antar Akun"',
                         `"${(tx.note || '').replace(/"/g, '""')}"`,
-                        1,
-                        Number(tx.amount) || 0,
-                        0,
-                        Number(tx.fee) || 0,
-                        Number(tx.amount) || 0,
-                        0,
-                        '"Mutasi"',
-                        '"Antar Akun"'
+                        '"Mutasi / Tarik Tunai"',
+                        Number(tx.amount) || 0
                     ]);
                 } else if (tx.txType === 'sales') {
                     const st = getSalesTotals(tx);
+                    rows.push([
+                        'PENJUALAN',
+                        `"${getWalletInfo(tx.walletId).name}"`,
+                        `"${tx.paymentMethod || ''}"`,
+                        tx.date,
+                        tx.time || '',
+                        `"${(tx.customerName || '').replace(/"/g, '""')} (${tx.txNumber || ''})"`,
+                        `"${(tx.items || []).map(i => `${i.name} (${i.qty}x)`).join('; ')}"`,
+                        st.net
+                    ]);
+                } else if (tx.txType === 'income') {
                     (tx.items || []).forEach(it => {
-                        const q = Number(it.qty) || 1;
-                        const p = Number(it.price) || 0;
-                        const d = Number(it.discount) || 0;
                         rows.push([
-                            tx.id,
+                            'PEMASUKAN',
+                            `"${getWalletInfo(tx.walletId).name}"`,
+                            `"${tx.paymentMethod || ''}"`,
                             tx.date,
                             tx.time || '',
-                            'PENJUALAN',
-                            `"${getWalletInfo(tx.walletId).name}"`,
-                            `"${tx.paymentMethod || 'Tunai'}"`,
-                            `"${(tx.customerName || '').replace(/"/g, '""')}"`,
-                            `"${(it.code ? '[' + it.code + '] ' : '') + (it.name || '').replace(/"/g, '""')}"`,
-                            q,
-                            p,
-                            d,
-                            0,
-                            Math.max(0, (q * p) - d),
-                            st.grossProfit,
-                            '"Penjualan Toko"',
-                            `"${tx.txNumber || ''}"`
+                            `"${(tx.store || '').replace(/"/g, '""')}"`,
+                            `"${(it.name || '').replace(/"/g, '""')}"`,
+                            (Number(it.qty) || 1) * (Number(it.price) || 0)
                         ]);
                     });
                 } else {
-                    const isInc = tx.txType === 'income';
-                    const adminFee = !isInc && isBankExpense(tx.walletId, tx.paymentMethod) ? (Number(tx.adminFee) || 0) : 0;
                     (tx.items || []).forEach(it => {
-                        const q = Number(it.qty) || 1;
-                        const p = Number(it.price) || 0;
-                        const d = !isInc ? Math.max(0, Number(it.discount) || 0) : 0;
-                        const netLine = !isInc ? getExpenseItemNet(it) : (q * p);
-                        const acc = getAccountNames(it.headId, it.subId, isInc ? 'income' : 'expense');
                         rows.push([
-                            tx.id,
-                            tx.date,
-                            tx.time || '',
-                            isInc ? 'PEMASUKAN' : 'PENGELUARAN',
-                            `"${getWalletInfo(tx.walletId).name}"`,
-                            `"${tx.paymentMethod || 'Tunai'}"`,
-                            `"${(tx.store || '').replace(/"/g, '""')}"`,
-                            `"${(it.name || '').replace(/"/g, '""')}"`,
-                            q,
-                            p,
-                            d,
-                            0,
-                            netLine,
-                            0,
-                            `"${acc.headName}"`,
-                            `"${acc.subName}"`
-                        ]);
-                    });
-                    if (adminFee > 0) {
-                        rows.push([
-                            tx.id,
-                            tx.date,
-                            tx.time || '',
                             'PENGELUARAN',
                             `"${getWalletInfo(tx.walletId).name}"`,
-                            `"${tx.paymentMethod || 'Transfer / Debit'}"`,
+                            `"${tx.paymentMethod || ''}"`,
+                            tx.date,
+                            tx.time || '',
+                            `"${(tx.store || '').replace(/"/g, '""')}"`,
+                            `"${(it.name || '').replace(/"/g, '""')}"`,
+                            getExpenseItemNet(it)
+                        ]);
+                    });
+                    const adm = isBankExpense(tx.walletId, tx.paymentMethod) ? (Number(tx.adminFee) || 0) : 0;
+                    if (adm > 0) {
+                        rows.push([
+                            'PENGELUARAN',
+                            `"${getWalletInfo(tx.walletId).name}"`,
+                            `"${tx.paymentMethod || ''}"`,
+                            tx.date,
+                            tx.time || '',
                             `"${(tx.store || '').replace(/"/g, '""')}"`,
                             '"Biaya Administrasi Bank"',
-                            1,
-                            adminFee,
-                            0,
-                            adminFee,
-                            adminFee,
-                            0,
-                            '"Pribadi & Admin"',
-                            '"Biaya Admin Bank"'
+                            adm
                         ]);
                     }
                 }
             });
-            downloadCsvRows(rows, `catatstruk-semua-transaksi-${new Date().toISOString().split('T')[0]}.csv`);
-            showToast('CSV semua transaksi diunduh.');
+            downloadCsvRows(rows, `semua-transaksi-${new Date().toISOString().slice(0, 10)}.csv`);
+            showToast('Semua transaksi diekspor ke CSV.');
         }
 
         function resetDemoData() {
@@ -4236,41 +4389,49 @@
             receipts = getSampleTransactions();
             savedStores = getDefaultStores();
             monthlyBills = getDefaultMonthlyBills();
+
             persistWallets();
             persistAccounts();
             persistReceipts();
             persistStores();
             persistMonthlyBills();
+            initDefaultDatesAndTimes();
             populateWalletDropdowns();
             populateStoreDropdown();
             renderMonthlyBillsMemo();
-            populateYearSelectors(new Date().getFullYear());
+            resetSalesForm();
+            resetExpenseForm();
+            resetIncomeForm();
+            resetTransferForm();
             renderSettings();
             renderDashboard();
-            showToast('Data contoh berhasil di-reset.');
+            showToast('Data contoh dikembalikan ke semula.');
         }
 
         // ==========================================
         // 13. INITIALIZATION
         // ==========================================
-        window.addEventListener('DOMContentLoaded', () => {
+        document.addEventListener('DOMContentLoaded', () => {
+            setupInlinePWA();
+            updateInstallButtonsUI();
+
             document.getElementById('modal-backdrop').addEventListener('click', e => {
                 if (e.target.id === 'modal-backdrop') closeAllModals();
             });
 
-            renderSavedProfilesOnLogin();
-            refreshIcons();
-
+            let activeSession = null;
             try {
-                const rawSession = localStorage.getItem(SESSION_KEY);
-                if (rawSession) {
-                    const parsedSession = JSON.parse(rawSession);
-                    if (parsedSession && parsedSession.id && parsedSession.name) {
-                        activateUserSession(parsedSession);
-                    }
-                }
+                const rawSes = localStorage.getItem(SESSION_KEY);
+                activeSession = rawSes ? JSON.parse(rawSes) : null;
             } catch (e) {
-                localStorage.removeItem(SESSION_KEY);
+                activeSession = null;
+            }
+
+            if (activeSession && activeSession.id && activeSession.name) {
+                activateUserSession(activeSession);
+            } else {
+                renderSavedProfilesOnLogin();
+                refreshIcons();
             }
         });
     </script>
