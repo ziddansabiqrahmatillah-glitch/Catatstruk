@@ -18,6 +18,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
     <script>
         // Konfigurasi tema Tailwind CSS dengan font Inter dan palet warna utama
         tailwind.config = {
@@ -1250,6 +1251,94 @@
                         </button>
                     </div>
                 </section>
+
+                <!-- ================= TAB 6: DATA ITEM ================= -->
+                <section id="view-items" class="hidden space-y-4">
+                    <div class="bg-slate-900 text-white rounded-3xl p-4 border border-sky-400/50 shadow-lg space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <div>
+                                <h2 class="text-sm font-extrabold text-sky-300 flex items-center gap-1.5">
+                                    <i data-lucide="package" class="w-4 h-4"></i>
+                                    <span>Data Item Toko</span>
+                                </h2>
+                                <p class="text-[11px] text-slate-300 mt-0.5">Dipanggil otomatis di Jual Toko • <span id="items-tab-count">0</span> item</p>
+                            </div>
+                            <button type="button" onclick="downloadItemsExcelTemplate()" class="bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-emerald-200 text-[10px] font-bold px-2.5 py-1.5 rounded-xl flex items-center gap-1 shrink-0 transition">
+                                <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
+                                <span>Template</span>
+                            </button>
+                        </div>
+
+                        <div class="bg-slate-950/80 border border-sky-400/30 rounded-2xl p-3 flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <p class="text-xs font-bold text-white">Upload Excel (.xlsx / .xls / .csv)</p>
+                                <p class="text-[10px] text-slate-400">Kolom: Kode Item, Nama Barang, Jumlah Stok, Harga Pokok, Harga Jual</p>
+                            </div>
+                            <button type="button" onclick="document.getElementById('items-excel-input').click()" class="bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold px-3 py-2 rounded-xl shrink-0 transition">
+                                Upload
+                            </button>
+                            <input type="file" id="items-excel-input" accept=".xlsx,.xls,.csv" class="hidden" onchange="importItemsFromExcel(event)">
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-sm space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <h3 id="item-form-title" class="text-xs font-extrabold uppercase tracking-wider text-slate-800">Tambah / Edit Item Manual</h3>
+                            <button type="button" onclick="resetItemTabForm()" class="text-[11px] font-bold text-brand-600 hover:underline">Reset</button>
+                        </div>
+                        <div class="grid grid-cols-12 gap-2">
+                            <input type="text" id="item-tab-code" placeholder="Kode Item" class="col-span-4 text-xs font-extrabold uppercase bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 outline-none focus:border-brand-500">
+                            <input type="text" id="item-tab-name" placeholder="Nama Barang" class="col-span-8 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 outline-none focus:border-brand-500">
+                        </div>
+                        <div class="grid grid-cols-3 gap-2">
+                            <div>
+                                <label for="item-tab-stock" class="block text-[10px] font-bold text-slate-500 mb-0.5">Jumlah Stok</label>
+                                <input type="number" id="item-tab-stock" step="any" value="0" class="w-full text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 outline-none focus:border-brand-500">
+                            </div>
+                            <div>
+                                <label for="item-tab-cogs" class="block text-[10px] font-bold text-rose-700 mb-0.5">Harga Pokok</label>
+                                <input type="number" id="item-tab-cogs" min="0" value="0" class="w-full text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 outline-none focus:border-brand-500">
+                            </div>
+                            <div>
+                                <label for="item-tab-price" class="block text-[10px] font-bold text-emerald-700 mb-0.5">Harga Jual</label>
+                                <input type="number" id="item-tab-price" min="0" value="0" class="w-full text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 outline-none focus:border-brand-500">
+                            </div>
+                        </div>
+                        <button type="button" onclick="saveItemFromTab()" class="w-full bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold py-2.5 rounded-2xl transition">
+                            Simpan Data Item
+                        </button>
+                    </div>
+
+                    <div class="bg-white rounded-3xl p-4 border border-emerald-200/90 shadow-sm space-y-2.5">
+                        <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-900">Pembelian Barang (Tambah Stok)</h3>
+                        <div class="grid grid-cols-12 gap-2">
+                            <select id="purchase-item-code" onchange="onPurchaseItemSelect()" class="col-span-8 text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 outline-none"></select>
+                            <input type="number" id="purchase-item-qty" min="0.01" step="any" value="1" placeholder="Qty" class="col-span-4 text-xs font-extrabold text-center bg-slate-50 border border-slate-200 rounded-xl px-2 py-2 outline-none">
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label for="purchase-unit-cogs" class="block text-[10px] font-bold text-slate-500 mb-0.5">Harga Pokok / Unit (Rp)</label>
+                                <input type="number" id="purchase-unit-cogs" min="0" value="0" class="w-full text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 outline-none">
+                            </div>
+                            <div>
+                                <label for="purchase-wallet" class="block text-[10px] font-bold text-slate-500 mb-0.5">Bayar Dari Akun</label>
+                                <select id="purchase-wallet" class="w-full text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 outline-none"></select>
+                            </div>
+                        </div>
+                        <label class="inline-flex items-center gap-2 text-[11px] font-semibold text-slate-600 cursor-pointer">
+                            <input type="checkbox" id="purchase-record-expense" checked class="rounded border-slate-300 text-emerald-600">
+                            <span>Catat juga sebagai Pengeluaran (mengurangi saldo akun)</span>
+                        </label>
+                        <button type="button" onclick="submitItemPurchase()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 rounded-2xl transition">
+                            Tambah Stok Pembelian
+                        </button>
+                    </div>
+
+                    <div class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-sm space-y-2.5">
+                        <input type="text" id="items-tab-search" oninput="renderItemsTab()" placeholder="Cari kode atau nama barang..." class="w-full text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 outline-none focus:border-brand-500">
+                        <div id="items-tab-list" class="space-y-2"></div>
+                    </div>
+                </section>
             </main>
 
             <!-- Bottom Navigation -->
@@ -1260,9 +1349,9 @@
                             <i data-lucide="home" class="w-5 h-5 shrink-0"></i>
                             <span class="text-[10px] font-bold mt-0.5 truncate w-full">Beranda</span>
                         </button>
-                        <button type="button" id="nav-history" onclick="switchTab('history')" class="nav-item flex flex-col items-center justify-center py-1 min-w-0 text-slate-400 hover:text-slate-700 transition">
-                            <i data-lucide="receipt-text" class="w-5 h-5 shrink-0"></i>
-                            <span class="text-[10px] font-medium mt-0.5 truncate w-full">Riwayat</span>
+                        <button type="button" id="nav-items" onclick="switchTab('items')" class="nav-item flex flex-col items-center justify-center py-1 min-w-0 text-slate-400 hover:text-slate-700 transition">
+                            <i data-lucide="package" class="w-5 h-5 shrink-0"></i>
+                            <span class="text-[10px] font-medium mt-0.5 truncate w-full">Item</span>
                         </button>
                         <button type="button" id="nav-input" onclick="switchTab('input')" class="nav-item flex flex-col items-center justify-center -mt-4 min-w-0 transition">
                             <div class="w-11 h-11 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white shadow-lg shadow-brand-600/35 flex items-center justify-center active:scale-95 transition shrink-0">
@@ -1635,18 +1724,18 @@
 
     function getDefaultStoreCatalog() {
         return [
-            { code: 'KNY337', name: 'FK MAKKIA', size: 'ALL SIZE', sellPrice: 425000, cogs: 310000 },
-            { code: 'KNY334', name: 'ABAYA MAKKIA', size: 'ALL SIZE', sellPrice: 1250000, cogs: 920000 },
-            { code: 'ALBRK001', name: 'NOLA KHIBAN BY ALBARIZK', size: 'STD', sellPrice: 245000, cogs: 175000 },
-            { code: 'UM0646', name: 'BERGO AURALE NEW XL', size: 'XL', sellPrice: 145000, cogs: 115000 },
-            { code: 'KNY335', name: 'GAMIS MADINAH LUXE', size: 'L', sellPrice: 585000, cogs: 420000 },
-            { code: 'KNY336', name: 'GAMIS MADINAH LUXE', size: 'XL', sellPrice: 595000, cogs: 430000 },
-            { code: 'UM0647', name: 'BERGO AURALE NEW L', size: 'L', sellPrice: 135000, cogs: 105000 },
-            { code: 'UM0648', name: 'KHIMAR SYARI POLOS', size: 'ALL SIZE', sellPrice: 165000, cogs: 118000 },
-            { code: 'ALBRK002', name: 'TUNIK RAYON PREMIUM', size: 'M', sellPrice: 210000, cogs: 148000 },
-            { code: 'ALBRK003', name: 'TUNIK RAYON PREMIUM', size: 'L', sellPrice: 215000, cogs: 152000 },
-            { code: 'KNY340', name: 'SET CELANA CRINKLE', size: 'ALL SIZE', sellPrice: 275000, cogs: 195000 },
-            { code: 'UM0650', name: 'INNER CIPUT RAJUT', size: 'FREE', sellPrice: 35000, cogs: 18000 }
+            { code: 'KNY337', name: 'FK MAKKIA', size: 'ALL SIZE', stock: 10, sellPrice: 425000, cogs: 310000 },
+            { code: 'KNY334', name: 'ABAYA MAKKIA', size: 'ALL SIZE', stock: 10, sellPrice: 1250000, cogs: 920000 },
+            { code: 'ALBRK001', name: 'NOLA KHIBAN BY ALBARIZK', size: 'STD', stock: 10, sellPrice: 245000, cogs: 175000 },
+            { code: 'UM0646', name: 'BERGO AURALE NEW XL', size: 'XL', stock: 10, sellPrice: 145000, cogs: 115000 },
+            { code: 'KNY335', name: 'GAMIS MADINAH LUXE', size: 'L', stock: 10, sellPrice: 585000, cogs: 420000 },
+            { code: 'KNY336', name: 'GAMIS MADINAH LUXE', size: 'XL', stock: 10, sellPrice: 595000, cogs: 430000 },
+            { code: 'UM0647', name: 'BERGO AURALE NEW L', size: 'L', stock: 10, sellPrice: 135000, cogs: 105000 },
+            { code: 'UM0648', name: 'KHIMAR SYARI POLOS', size: 'ALL SIZE', stock: 10, sellPrice: 165000, cogs: 118000 },
+            { code: 'ALBRK002', name: 'TUNIK RAYON PREMIUM', size: 'M', stock: 10, sellPrice: 210000, cogs: 148000 },
+            { code: 'ALBRK003', name: 'TUNIK RAYON PREMIUM', size: 'L', stock: 10, sellPrice: 215000, cogs: 152000 },
+            { code: 'KNY340', name: 'SET CELANA CRINKLE', size: 'ALL SIZE', stock: 10, sellPrice: 275000, cogs: 195000 },
+            { code: 'UM0650', name: 'INNER CIPUT RAJUT', size: 'FREE', stock: 10, sellPrice: 35000, cogs: 18000 }
         ];
     }
 
@@ -2010,6 +2099,14 @@
             } catch (e) {
                 storeCatalog = getDefaultStoreCatalog();
             }
+            storeCatalog = storeCatalog.map(c => ({
+                code: String(c.code || '').trim().toUpperCase(),
+                name: String(c.name || '').trim(),
+                size: String(c.size || '').trim().toUpperCase(),
+                stock: Number(c.stock) || 0,
+                cogs: Math.max(0, Number(c.cogs) || 0),
+                sellPrice: Math.max(0, Number(c.sellPrice) || 0)
+            }));
         }
 
         function persistWallets() {
@@ -2183,7 +2280,7 @@
         }
 
         function switchTab(tabName) {
-            ['dashboard', 'history', 'input', 'reports', 'settings'].forEach(t => {
+            ['dashboard', 'history', 'items', 'input', 'reports', 'settings'].forEach(t => {
                 const view = document.getElementById(`view-${t}`);
                 if (view) view.classList.toggle('hidden', t !== tabName);
 
@@ -2200,6 +2297,7 @@
 
             if (tabName === 'dashboard') renderDashboard();
             if (tabName === 'history') renderHistory();
+            if (tabName === 'items') renderItemsTab();
             if (tabName === 'reports') renderReports();
             if (tabName === 'settings') renderSettings();
             refreshIcons();
@@ -2401,7 +2499,7 @@
         function populateWalletDropdowns() {
             const optionsHtml = wallets.map(w => `<option value="${escapeHtml(w.id)}">${escapeHtml(w.name)}</option>`).join('');
 
-            ['sales-wallet', 'input-wallet', 'income-wallet'].forEach(id => {
+            ['sales-wallet', 'input-wallet', 'income-wallet', 'purchase-wallet'].forEach(id => {
                 const el = document.getElementById(id);
                 if (!el) return;
                 const prev = el.value;
@@ -2534,7 +2632,7 @@
                                 </div>
                                 <div class="text-right shrink-0">
                                     <p class="text-[11px] font-extrabold text-emerald-400 tabular-nums">${formatRupiah(m.sellPrice)}</p>
-                                    <p class="text-[9px] text-slate-400 tabular-nums">HPP ${formatRupiah(m.cogs)}</p>
+                                    <p class="text-[9px] text-slate-400 tabular-nums">HPP ${formatRupiah(m.cogs)} • Stok ${Number(m.stock) || 0}</p>
                                 </div>
                             </button>
                         `).join('');
@@ -2608,7 +2706,8 @@
             }
 
             const existingIdx = storeCatalog.findIndex(c => c.code.toUpperCase() === code);
-            const itemObj = { code, name, size, sellPrice, cogs };
+            const prevStock = existingIdx !== -1 ? (Number(storeCatalog[existingIdx].stock) || 0) : 0;
+            const itemObj = { code, name, size, stock: prevStock, sellPrice, cogs };
             if (existingIdx !== -1) {
                 storeCatalog[existingIdx] = itemObj;
                 showToast(`Katalog kode ${code} diperbarui.`);
@@ -2845,10 +2944,17 @@
 
             if (editingTxId) {
                 const idx = receipts.findIndex(r => r.id === editingTxId);
-                if (idx !== -1) receipts[idx] = txObj;
+                if (idx !== -1) {
+                    if (receipts[idx].txType === 'sales') {
+                        adjustCatalogStockByItems(receipts[idx].items, +1);
+                    }
+                    receipts[idx] = txObj;
+                }
+                adjustCatalogStockByItems(txObj.items, -1);
                 showToast('Penjualan berhasil diperbarui.');
             } else {
                 receipts.unshift(txObj);
+                adjustCatalogStockByItems(txObj.items, -1);
                 const { net } = getSalesTotals(txObj);
                 showToast(`Penjualan ${formatRupiah(net)} masuk ke ${getWalletInfo(walletId).name}!`);
             }
@@ -4469,6 +4575,10 @@
             };
 
             confirmYesBtn.onclick = () => {
+                const deletedTx = receipts.find(r => r.id === txId);
+                if (deletedTx && deletedTx.txType === 'sales') {
+                    adjustCatalogStockByItems(deletedTx.items, +1);
+                }
                 receipts = receipts.filter(r => r.id !== txId);
                 persistReceipts();
                 closeAllModals();
@@ -5369,6 +5479,269 @@
             renderSettings();
             renderDashboard();
             showToast('Data contoh dikembalikan ke semula.');
+        }
+
+        // ==========================================
+        // 12B. TAB DATA ITEM, STOK PEMBELIAN & EXCEL
+        // ==========================================
+        function adjustCatalogStockByItems(items, direction = -1) {
+            let changed = false;
+            (items || []).forEach(it => {
+                const code = String(it.code || '').trim().toUpperCase();
+                if (!code) return;
+                const found = storeCatalog.find(c => c.code.toUpperCase() === code);
+                if (!found) return;
+                const qty = Math.max(0, Number(it.qty) || 0);
+                found.stock = Number(((Number(found.stock) || 0) + (direction * qty)).toFixed(2));
+                changed = true;
+            });
+            if (changed) {
+                persistStoreCatalog();
+                renderStoreCatalogList();
+                if (document.getElementById('view-items') && !document.getElementById('view-items').classList.contains('hidden')) {
+                    renderItemsTab();
+                }
+            }
+        }
+
+        function renderItemsTab() {
+            const countEl = document.getElementById('items-tab-count');
+            const listEl = document.getElementById('items-tab-list');
+            const purSel = document.getElementById('purchase-item-code');
+            if (countEl) countEl.textContent = storeCatalog.length;
+
+            if (purSel) {
+                const prev = purSel.value;
+                purSel.innerHTML = storeCatalog.length
+                    ? storeCatalog.map(c => `<option value="${escapeHtml(c.code)}">${escapeHtml(c.code)} - ${escapeHtml(c.name)} (Stok: ${Number(c.stock) || 0})</option>`).join('')
+                    : `<option value="">Belum ada item</option>`;
+                if (prev && storeCatalog.some(c => c.code === prev)) purSel.value = prev;
+                onPurchaseItemSelect();
+            }
+
+            if (!listEl) return;
+            const q = (document.getElementById('items-tab-search')?.value || '').trim().toLowerCase();
+            const filtered = storeCatalog.filter(c =>
+                !q || c.code.toLowerCase().includes(q) || c.name.toLowerCase().includes(q)
+            );
+
+            if (!filtered.length) {
+                listEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">Belum ada data item.</p>`;
+                return;
+            }
+
+            listEl.innerHTML = filtered.map(c => {
+                const stk = Number(c.stock) || 0;
+                const stkBadge = stk <= 0 ? 'bg-rose-100 text-rose-700' : 'bg-sky-100 text-sky-800';
+                return `
+                    <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <span class="text-xs font-extrabold text-brand-700">${escapeHtml(c.code)}</span>
+                                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full tabular-nums ${stkBadge}">Stok: ${stk}</span>
+                            </div>
+                            <p class="text-xs font-bold text-slate-900 truncate mt-0.5">${escapeHtml(c.name)}</p>
+                            <p class="text-[10px] text-slate-500 tabular-nums">Pokok: <span class="font-bold text-rose-700">${formatRupiah(c.cogs)}</span> • Jual: <span class="font-bold text-emerald-700">${formatRupiah(c.sellPrice)}</span></p>
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0">
+                            <button type="button" onclick="editItemInTab('${encodeURIComponent(c.code)}')" class="p-1.5 rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-brand-600" title="Edit">
+                                <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <button type="button" onclick="deleteCatalogItem('${encodeURIComponent(c.code)}'); renderItemsTab();" class="p-1.5 rounded-xl bg-white border border-slate-200 text-rose-500 hover:bg-rose-50" title="Hapus">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            refreshIcons();
+        }
+
+        function resetItemTabForm() {
+            document.getElementById('item-tab-code').value = '';
+            document.getElementById('item-tab-name').value = '';
+            document.getElementById('item-tab-stock').value = '0';
+            document.getElementById('item-tab-cogs').value = '0';
+            document.getElementById('item-tab-price').value = '0';
+        }
+
+        function editItemInTab(encodedCode) {
+            const code = decodeURIComponent(encodedCode).toUpperCase();
+            const item = storeCatalog.find(c => c.code.toUpperCase() === code);
+            if (!item) return;
+            document.getElementById('item-tab-code').value = item.code;
+            document.getElementById('item-tab-name').value = item.name;
+            document.getElementById('item-tab-stock').value = Number(item.stock) || 0;
+            document.getElementById('item-tab-cogs').value = Number(item.cogs) || 0;
+            document.getElementById('item-tab-price').value = Number(item.sellPrice) || 0;
+            document.getElementById('item-tab-name').focus();
+        }
+
+        function saveItemFromTab() {
+            const code = (document.getElementById('item-tab-code').value || '').trim().toUpperCase();
+            const name = (document.getElementById('item-tab-name').value || '').trim().toUpperCase();
+            const stock = Number(document.getElementById('item-tab-stock').value) || 0;
+            const cogs = Math.max(0, Number(document.getElementById('item-tab-cogs').value) || 0);
+            const sellPrice = Math.max(0, Number(document.getElementById('item-tab-price').value) || 0);
+
+            if (!code || !name) {
+                showToast('Isi Kode Item dan Nama Barang.', 'error');
+                return;
+            }
+
+            const idx = storeCatalog.findIndex(c => c.code.toUpperCase() === code);
+            const prevSize = idx !== -1 ? (storeCatalog[idx].size || '') : '';
+            const obj = { code, name, size: prevSize, stock, cogs, sellPrice };
+            if (idx !== -1) storeCatalog[idx] = obj;
+            else storeCatalog.unshift(obj);
+
+            persistStoreCatalog();
+            renderStoreCatalogList();
+            renderItemsTab();
+            resetItemTabForm();
+            showToast(`Item ${code} tersimpan.`);
+        }
+
+        function onPurchaseItemSelect() {
+            const code = document.getElementById('purchase-item-code')?.value;
+            const item = storeCatalog.find(c => c.code === code);
+            const cogsInp = document.getElementById('purchase-unit-cogs');
+            if (item && cogsInp) cogsInp.value = Number(item.cogs) || 0;
+        }
+
+        function submitItemPurchase() {
+            const code = document.getElementById('purchase-item-code')?.value;
+            const qty = Number(document.getElementById('purchase-item-qty')?.value) || 0;
+            const unitCogs = Math.max(0, Number(document.getElementById('purchase-unit-cogs')?.value) || 0);
+            const walletId = document.getElementById('purchase-wallet')?.value || wallets[0]?.id;
+            const recordExpense = document.getElementById('purchase-record-expense')?.checked;
+
+            const item = storeCatalog.find(c => c.code === code);
+            if (!item || qty <= 0) {
+                showToast('Pilih barang dan isi qty pembelian > 0.', 'error');
+                return;
+            }
+
+            item.stock = Number(((Number(item.stock) || 0) + qty).toFixed(2));
+            if (unitCogs > 0) item.cogs = unitCogs;
+            persistStoreCatalog();
+
+            if (recordExpense && unitCogs > 0) {
+                const wObj = getWalletInfo(walletId);
+                const firstHead = expenseAccounts[0];
+                const firstSub = firstHead?.subs?.[0];
+                receipts.unshift({
+                    id: generateId('exp'),
+                    txType: 'expense',
+                    walletId,
+                    paymentMethod: wObj.type === 'cash' ? 'Tunai' : 'Transfer / Debit',
+                    store: 'Pembelian Barang',
+                    location: '',
+                    adminFee: 0,
+                    date: new Date().toISOString().split('T')[0],
+                    time: getCurrentTimeHHMM(),
+                    items: [{
+                        id: generateId('itm'),
+                        name: `[${item.code}] ${item.name}`,
+                        qty,
+                        price: unitCogs,
+                        discount: 0,
+                        headId: firstHead?.id || '',
+                        subId: firstSub?.id || ''
+                    }]
+                });
+                persistReceipts();
+            }
+
+            renderStoreCatalogList();
+            renderItemsTab();
+            showToast(`Stok ${item.code} +${qty} (sekarang ${item.stock}).`);
+        }
+
+        function parseExcelNumber(val) {
+            if (typeof val === 'number') return isFinite(val) ? val : 0;
+            const clean = String(val || '').replace(/[^0-9,.-]/g, '').replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.');
+            const num = Number(clean);
+            return isFinite(num) ? num : 0;
+        }
+
+        function pickExcelCol(row, aliases) {
+            const keys = Object.keys(row);
+            for (const alias of aliases) {
+                const found = keys.find(k => k.toLowerCase().replace(/[^a-z0-9]/g, '') === alias);
+                if (found !== undefined) return row[found];
+            }
+            return '';
+        }
+
+        function importItemsFromExcel(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            if (!window.XLSX) {
+                showToast('Library Excel belum termuat. Cek koneksi internet.', 'error');
+                event.target.value = '';
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = e => {
+                try {
+                    const wb = XLSX.read(new Uint8Array(e.target.result), { type: 'array' });
+                    const ws = wb.Sheets[wb.SheetNames[0]];
+                    const rows = XLSX.utils.sheet_to_json(ws, { defval: '' });
+                    let imported = 0;
+
+                    rows.forEach(r => {
+                        const code = String(pickExcelCol(r, ['kodeitem', 'kode', 'code', 'sku'])).trim().toUpperCase();
+                        const name = String(pickExcelCol(r, ['namabarang', 'namaitem', 'nama', 'name', 'barang'])).trim().toUpperCase();
+                        if (!code || !name) return;
+
+                        const stock = parseExcelNumber(pickExcelCol(r, ['jumlahstok', 'stok', 'stock', 'qty']));
+                        const cogs = Math.max(0, parseExcelNumber(pickExcelCol(r, ['hargapokok', 'pokok', 'hpp', 'cogs', 'hargabeli'])));
+                        const sellPrice = Math.max(0, parseExcelNumber(pickExcelCol(r, ['hargajual', 'jual', 'harga', 'price', 'sellprice'])));
+                        const size = String(pickExcelCol(r, ['ukuran', 'size'])).trim().toUpperCase();
+
+                        const idx = storeCatalog.findIndex(c => c.code.toUpperCase() === code);
+                        const obj = { code, name, size: size || (idx !== -1 ? storeCatalog[idx].size : ''), stock, cogs, sellPrice };
+                        if (idx !== -1) storeCatalog[idx] = obj;
+                        else storeCatalog.push(obj);
+                        imported += 1;
+                    });
+
+                    if (!imported) {
+                        showToast('Tidak ada baris valid. Cek header kolom Excel.', 'error');
+                        return;
+                    }
+
+                    persistStoreCatalog();
+                    renderStoreCatalogList();
+                    renderItemsTab();
+                    showToast(`${imported} item berhasil diimpor dari Excel!`);
+                } catch (err) {
+                    showToast('File Excel gagal dibaca.', 'error');
+                }
+            };
+            reader.readAsArrayBuffer(file);
+            event.target.value = '';
+        }
+
+        function downloadItemsExcelTemplate() {
+            const sample = [
+                { 'Kode Item': 'BRG001', 'Nama Barang': 'CONTOH BARANG A', 'Jumlah Stok': 25, 'Harga Pokok': 50000, 'Harga Jual': 75000 },
+                { 'Kode Item': 'BRG002', 'Nama Barang': 'CONTOH BARANG B', 'Jumlah Stok': 10, 'Harga Pokok': 100000, 'Harga Jual': 135000 }
+            ];
+            if (!window.XLSX) {
+                downloadCsvRows([
+                    ['Kode Item', 'Nama Barang', 'Jumlah Stok', 'Harga Pokok', 'Harga Jual'],
+                    ['BRG001', '"CONTOH BARANG A"', 25, 50000, 75000]
+                ], 'template-data-item.csv');
+                return;
+            }
+            const ws = XLSX.utils.json_to_sheet(sample);
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, 'DataItem');
+            XLSX.writeFile(wb, 'template-data-item.xlsx');
+            showToast('Template Excel diunduh.');
         }
 
         // ==========================================
