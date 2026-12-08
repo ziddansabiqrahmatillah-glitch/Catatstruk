@@ -2649,7 +2649,7 @@
             }
 
             const exact = storeCatalog.find(c => c.code.toUpperCase() === cleanCode);
-            if (exact) {
+            if (exact && (salesFormItems[idx].name !== exact.name || salesFormItems[idx].size !== (exact.size || ''))) {
                 applyCatalogItemToRow(idx, encodeURIComponent(exact.code), true);
             }
         }
@@ -2883,11 +2883,11 @@
                         </div>
                         <div class="col-span-5">
                             <label class="block text-[10px] font-semibold text-slate-400 mb-0.5">Harga Satuan</label>
-                            <input type="number" min="0" value="${item.price}" oninput="updateSalesFormItem(${idx}, 'price', this.value)" placeholder="0" class="w-full text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 outline-none">
+                            <input type="number" min="0" step="any" inputmode="decimal" value="${item.price}" oninput="updateSalesFormItem(${idx}, 'price', this.value)" placeholder="0" class="w-full text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 outline-none">
                         </div>
                         <div class="col-span-4">
                             <label class="block text-[10px] font-semibold text-amber-600 mb-0.5">Potongan</label>
-                            <input type="number" min="0" value="${item.discount}" oninput="updateSalesFormItem(${idx}, 'discount', this.value)" placeholder="0" class="w-full text-xs font-bold bg-amber-50/50 border border-amber-200/80 rounded-xl px-2.5 py-2 outline-none">
+                            <input type="number" min="0" step="any" inputmode="decimal" value="${item.discount}" oninput="updateSalesFormItem(${idx}, 'discount', this.value)" placeholder="0" class="w-full text-xs font-bold bg-amber-50/50 border border-amber-200/80 rounded-xl px-2.5 py-2 outline-none">
                         </div>
                     </div>
                 `;
@@ -4692,6 +4692,57 @@
             refreshIcons();
         }
 
+
+        // Pengendali pilihan periode laporan (fungsi ini dipakai oleh tombol Harian/Bulanan/Tahunan/Custom).
+        function setReportPeriodType(type) {
+            const allowed = ['daily', 'monthly', 'yearly', 'custom'];
+            reportPeriodType = allowed.includes(type) ? type : 'monthly';
+
+            const labels = { daily: 'Harian', monthly: 'Bulanan', yearly: 'Tahunan', custom: 'Custom' };
+            allowed.forEach(key => {
+                const btn = document.getElementById(`rep-type-${key}`);
+                const panel = document.getElementById(`rep-selector-${key}`);
+                if (btn) {
+                    btn.className = key === reportPeriodType
+                        ? 'py-1.5 px-1 rounded-xl text-[10px] font-bold bg-white text-brand-700 shadow-sm transition w-full min-w-0 truncate'
+                        : 'py-1.5 px-1 rounded-xl text-[10px] font-semibold text-slate-600 transition w-full min-w-0 truncate';
+                }
+                if (panel) {
+                    panel.classList.toggle('hidden', key !== reportPeriodType);
+                    if (key === 'custom') panel.classList.toggle('grid', key === reportPeriodType);
+                }
+            });
+
+            const badge = document.getElementById('report-period-badge');
+            if (badge) badge.textContent = labels[reportPeriodType];
+            renderReports();
+            refreshIcons();
+        }
+
+        // Beralih antara rekap Penjualan, Pengeluaran (Keluar), dan Pemasukan (Masuk).
+        function setReportFlowType(type) {
+            const allowed = ['sales', 'expense', 'income'];
+            reportFlowType = allowed.includes(type) ? type : 'sales';
+
+            allowed.forEach(key => {
+                const btn = document.getElementById(`rep-flow-${key}`);
+                if (!btn) return;
+                const active = key === reportFlowType;
+                const activeClass = key === 'sales' ? 'bg-sky-600' : key === 'expense' ? 'bg-rose-600' : 'bg-teal-600';
+                btn.className = active
+                    ? `py-2 px-1 rounded-xl text-[10px] font-bold ${activeClass} text-white shadow-sm transition flex items-center justify-center gap-1 min-w-0 truncate`
+                    : 'py-2 px-1 rounded-xl text-[10px] font-semibold text-slate-600 transition flex items-center justify-center gap-1 min-w-0 truncate';
+            });
+
+            const switcher = document.getElementById('rep-head-sub-switcher');
+            if (switcher) {
+                switcher.classList.toggle('hidden', reportFlowType === 'sales');
+                switcher.classList.toggle('grid', reportFlowType !== 'sales');
+            }
+            renderReports();
+            refreshIcons();
+        }
+
         function setReportViewMode(mode) {
             reportViewMode = mode;
             const hBtn = document.getElementById('rep-mode-head');
@@ -4877,7 +4928,18 @@
 
                 const rowsHtml = salesStats.rows
                     .sort((a, b) => getTxSortKey(b.tx).localeCompare(getTxSortKey(a.tx)))
-                    .map(({ tx, st, walletName }) => `
+                    .map(({ tx, st, walletName }) => {
+                        const itemDetails = (tx.items || []).map(item => {
+                            const qty = Number(item.qty) || 1;
+                            const price = Number(item.price) || 0;
+                            const discount = Number(item.discount) || 0;
+                            const lineTotal = Math.max(0, qty * price - discount);
+                            return `<div class="flex justify-between gap-2 text-[10px] py-1 border-t border-slate-200/70">
+                                <span class="min-w-0 break-words text-slate-600">${escapeHtml(item.code || '')} ${escapeHtml(item.name || 'Barang')}${item.size ? ' • ' + escapeHtml(item.size) : ''} × ${qty}</span>
+                                <span class="shrink-0 text-right font-semibold text-slate-700">${formatRupiah(lineTotal)}${discount > 0 ? `<span class="block text-amber-600 font-normal">Pot. ${formatRupiah(discount)}</span>` : ''}</span>
+                            </div>`;
+                        }).join('');
+                        return `
                         <div onclick="openTransactionDetail('${escapeHtml(tx.id)}')" class="p-3 rounded-2xl bg-slate-50 hover:bg-sky-50/70 border border-slate-200/80 cursor-pointer transition min-w-0 overflow-hidden space-y-1">
                             <div class="flex items-start justify-between gap-2 min-w-0">
                                 <span class="text-xs font-extrabold text-slate-900 break-words min-w-0">${escapeHtml((tx.customerName || 'Pelanggan').toUpperCase())}</span>
@@ -4888,8 +4950,10 @@
                                 <span class="font-bold text-teal-700 tabular-nums shrink-0">Laba ${formatRupiah(st.grossProfit)}</span>
                             </div>
                             <p class="text-[10px] text-slate-400 truncate">${escapeHtml(walletName)} • ${escapeHtml(tx.paymentMethod)}</p>
-                        </div>
-                    `).join('');
+                            ${itemDetails ? `<div class="mt-2 pt-1">${itemDetails}</div>` : ''}
+                            ${tx.note ? `<p class="text-[10px] text-slate-500 pt-1 border-t border-slate-200/70">Catatan: ${escapeHtml(tx.note)}</p>` : ''}
+                        </div>`;
+                    }).join('');
 
                 container.innerHTML = `
                     <div class="bg-white rounded-3xl p-3.5 border border-sky-200/90 shadow-sm space-y-3 w-full max-w-md mx-auto min-w-0 overflow-x-clip">
