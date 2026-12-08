@@ -2574,6 +2574,7 @@
         }
 
         function addSalesItemRow(prefill = null) {
+            const newIdx = salesFormItems.length;
             salesFormItems.push({
                 id: generateId('sal'),
                 code: prefill?.code || '',
@@ -2585,6 +2586,10 @@
                 discount: prefill?.discount || 0
             });
             renderSalesFormItems();
+            setTimeout(() => {
+                const nextCodeInput = document.getElementById(`sales-code-input-${newIdx}`);
+                if (nextCodeInput) nextCodeInput.focus();
+            }, 30);
         }
 
         function removeSalesItemRow(idx) {
@@ -5238,6 +5243,11 @@
                 showToast('Minimal harus ada 1 Head Account.', 'error');
                 return;
             }
+            const targetHead = list.find(h => h.id === headId);
+            const label = targetHead ? `Head Akun "${targetHead.name}"` : 'Head Akun ini';
+            if (!window.confirm(`Apakah yakin dihapus Sayyid?\n(${label})`)) {
+                return;
+            }
             if (settingsCatType === 'income') {
                 incomeAccounts = incomeAccounts.filter(h => h.id !== headId);
             } else {
@@ -5281,6 +5291,11 @@
             const h = list.find(x => x.id === headId);
             if (!h || h.subs.length <= 1) {
                 showToast('Minimal harus ada 1 Sub-Account.', 'error');
+                return;
+            }
+            const targetSub = h.subs.find(s => s.id === subId);
+            const label = targetSub ? `Sub-Akun "${targetSub.name}"` : 'Sub-Akun ini';
+            if (!window.confirm(`Apakah yakin dihapus Sayyid?\n(${label})`)) {
                 return;
             }
             h.subs = h.subs.filter(s => s.id !== subId);
