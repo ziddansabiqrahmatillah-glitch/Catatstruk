@@ -598,7 +598,7 @@
                                     <span class="text-[10px] font-bold text-amber-800 bg-white px-2 py-0.5 rounded-full border border-amber-200">Rekening Koran</span>
                                 </div>
                                 <input type="number" id="sales-admin-fee" min="0" value="0" oninput="recalculateSalesTotals('items')" placeholder="Contoh: 1400 / 2500" class="w-full text-xs font-extrabold bg-white border border-amber-300 rounded-xl px-3 py-2 text-slate-900 outline-none focus:border-amber-500">
-                                <p class="text-[10px] text-amber-900/80">Otomatis memotong dana bersih yang masuk ke rekening bank agar sesuai dengan mutasi Rekening Koran.</p>
+                                <p class="text-[10px] text-amber-900/80">Dijurnal ke Admin Bank (tidak memotong omzet/laba penjualan). Dana masuk rekening = omzet − admin + ongkir.</p>
                             </div>
 
                             <div>
@@ -684,9 +684,13 @@
                                     <input type="number" id="sales-extra-discount" min="0" value="0" oninput="recalculateSalesTotals('items')" class="w-full text-xs font-bold bg-amber-50/60 border border-amber-200 rounded-xl px-3 py-2 outline-none">
                                 </div>
                                 <div>
-                                    <label for="sales-cogs" class="block text-[10px] font-bold text-slate-600 mb-1">Pokok / HPP (Rp)</label>
-                                    <input type="number" id="sales-cogs" min="0" value="0" oninput="recalculateSalesTotals('items')" class="w-full text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 outline-none">
+                                    <label for="sales-shipping-fee" class="block text-[10px] font-bold text-indigo-700 mb-1">Ongkos Kirim (Rp)</label>
+                                    <input type="number" id="sales-shipping-fee" min="0" value="0" oninput="recalculateSalesTotals('items')" placeholder="0" class="w-full text-xs font-bold bg-indigo-50/60 border border-indigo-200 rounded-xl px-3 py-2 outline-none">
                                 </div>
+                            </div>
+                            <div>
+                                <label for="sales-cogs" class="block text-[10px] font-bold text-slate-600 mb-1">Pokok / HPP (Rp)</label>
+                                <input type="number" id="sales-cogs" min="0" value="0" oninput="recalculateSalesTotals('items')" class="w-full text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 outline-none">
                             </div>
 
                             <div class="grid grid-cols-2 gap-2.5">
@@ -704,7 +708,8 @@
                             <div class="flex justify-between"><span class="text-slate-500">Penjualan Kotor:</span><span id="sales-summary-gross" class="font-bold tabular-nums">Rp 0</span></div>
                             <div class="flex justify-between"><span class="text-slate-500">Potongan Penjualan:</span><span id="sales-summary-discount" class="font-bold text-amber-700 tabular-nums">-Rp 0</span></div>
                             <div class="flex justify-between"><span class="text-slate-500">Omzet Setelah Diskon:</span><span id="sales-summary-after-disc" class="font-bold text-slate-800 tabular-nums">Rp 0</span></div>
-                            <div id="sales-summary-admin-row" class="hidden flex justify-between"><span class="text-rose-700 font-semibold">Potongan Admin QRIS/Shopee:</span><span id="sales-summary-admin" class="font-extrabold text-rose-600 tabular-nums">-Rp 0</span></div>
+                            <div id="sales-summary-shipping-row" class="hidden flex justify-between"><span class="text-indigo-700 font-semibold">Ongkos Kirim (Titipan):</span><span id="sales-summary-shipping" class="font-extrabold text-indigo-600 tabular-nums">+Rp 0</span></div>
+                            <div id="sales-summary-admin-row" class="hidden flex justify-between"><span class="text-rose-700 font-semibold">Biaya Admin QRIS/Shopee (jurnal):</span><span id="sales-summary-admin" class="font-extrabold text-rose-600 tabular-nums">-Rp 0</span></div>
                         </div>
                     </div>
 
@@ -839,31 +844,35 @@
                             <!-- Dropdown Daftar Toko Manual -->
                             <div class="space-y-1.5">
                                 <div class="flex items-center justify-between">
-                                    <label for="input-store-select" class="block text-[11px] font-bold text-slate-700">Nama Warung / Toko / Loket</label>
+                                    <label class="block text-[11px] font-bold text-slate-700">Nama Warung / Toko / Loket</label>
                                     <button type="button" onclick="toggleStoreManagerBox()" class="text-[11px] font-extrabold text-emerald-700 hover:underline flex items-center gap-1">
                                         <i data-lucide="store" class="w-3 h-3"></i>
                                         <span>+ Daftar Toko</span>
                                     </button>
                                 </div>
+                                <input type="text" id="input-store-search" oninput="filterStoreOptions()" placeholder="Cari nama / alamat toko..." class="w-full text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 outline-none focus:border-emerald-500 mb-1" autocomplete="off">
                                 <select id="input-store-select" onchange="onStoreSelectChange()" class="w-full text-xs font-extrabold rounded-xl px-3 py-2.5 outline-none store-dropdown-neon"></select>
 
                                 <!-- Panel Tambah / Kelola Daftar Toko Manual -->
                                 <div id="store-manager-box" class="hidden bg-slate-900 text-white rounded-2xl p-3 space-y-2 border border-emerald-700/70">
                                     <div class="flex items-center justify-between">
-                                        <span class="text-[11px] font-bold text-emerald-400">Kelola Daftar Toko Manual</span>
+                                        <span id="store-manager-title" class="text-[11px] font-bold text-emerald-400">Kelola Daftar Toko</span>
                                         <button type="button" onclick="toggleStoreManagerBox()" class="text-[10px] text-slate-400 hover:text-white">Tutup</button>
                                     </div>
+                                    <input type="hidden" id="edit-store-old-name" value="">
+                                    <input type="text" id="new-store-name-input" placeholder="Nama toko (misal: Alfamart / Toko Berkah)" class="w-full text-xs font-semibold bg-slate-800 border border-slate-700 text-white rounded-xl px-2.5 py-2 outline-none focus:border-emerald-400">
+                                    <input type="text" id="new-store-address-input" placeholder="Alamat / lokasi toko (opsional)" class="w-full text-xs font-semibold bg-slate-800 border border-slate-700 text-sky-200 rounded-xl px-2.5 py-2 outline-none focus:border-emerald-400">
                                     <div class="flex items-center gap-1.5">
-                                        <input type="text" id="new-store-name-input" placeholder="Nama toko baru (misal: Alfamart / Toko Berkah)" class="flex-1 text-xs font-semibold bg-slate-800 border border-slate-700 text-white rounded-xl px-2.5 py-2 outline-none focus:border-emerald-400">
-                                        <button type="button" onclick="addCustomStoreOption()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-2 rounded-xl shrink-0">Simpan</button>
+                                        <button type="button" onclick="addCustomStoreOption()" id="store-save-btn" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-2 rounded-xl">Simpan Toko</button>
+                                        <button type="button" onclick="cancelEditStore()" id="store-cancel-edit-btn" class="hidden bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold px-3 py-2 rounded-xl">Batal Edit</button>
                                     </div>
-                                    <div id="custom-store-chips" class="flex flex-wrap gap-1.5 pt-1"></div>
+                                    <div id="custom-store-chips" class="flex flex-col gap-1.5 pt-1 max-h-40 overflow-y-auto"></div>
                                 </div>
                             </div>
 
                             <div>
                                 <label for="input-store-location" class="block text-[11px] font-semibold text-slate-500 mb-1">Lokasi Warung / Toko / Minimarket</label>
-                                <input type="text" id="input-store-location" placeholder="Contoh: Jl. A. Yani Km 5 / Kayu Tangi / Samping Rumah" class="w-full text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 outline-none focus:border-brand-500 focus:bg-white">
+                                <input type="text" id="input-store-location" placeholder="Otomatis terisi dari daftar toko, bisa diubah" class="w-full text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 outline-none focus:border-brand-500 focus:bg-white">
                             </div>
 
                             <div class="grid grid-cols-12 gap-2.5">
@@ -1366,9 +1375,19 @@
 
                     <div class="bg-white rounded-3xl p-4 border border-emerald-200/90 shadow-sm space-y-2.5">
                         <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-900">Pembelian Barang (Tambah Stok)</h3>
+                        <div class="space-y-1.5">
+                            <label class="block text-[10px] font-bold text-slate-500 uppercase">Cari Kode / Nama Item</label>
+                            <input type="text" id="purchase-item-search" oninput="filterPurchaseItemOptions()" placeholder="Ketik kode atau nama (contoh: KNY)..." class="w-full text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 outline-none focus:border-emerald-500 focus:bg-white" autocomplete="off">
+                            <select id="purchase-item-code" onchange="onPurchaseItemSelect()" class="w-full text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 outline-none"></select>
+                        </div>
                         <div class="grid grid-cols-12 gap-2">
-                            <select id="purchase-item-code" onchange="onPurchaseItemSelect()" class="col-span-8 text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 outline-none"></select>
-                            <input type="number" id="purchase-item-qty" min="0.01" step="any" value="1" placeholder="Qty" class="col-span-4 text-xs font-extrabold text-center bg-slate-50 border border-slate-200 rounded-xl px-2 py-2 outline-none">
+                            <div class="col-span-4">
+                                <label class="block text-[10px] font-bold text-slate-500 mb-0.5">Qty</label>
+                                <input type="number" id="purchase-item-qty" min="0.01" step="any" value="1" placeholder="Qty" class="w-full text-xs font-extrabold text-center bg-slate-50 border border-slate-200 rounded-xl px-2 py-2 outline-none">
+                            </div>
+                            <div class="col-span-8 flex items-end">
+                                <p id="purchase-item-hint" class="text-[10px] text-slate-400 truncate">Pilih item dari daftar di atas</p>
+                            </div>
                         </div>
                         <div class="grid grid-cols-2 gap-2">
                             <div>
@@ -1899,13 +1918,31 @@
                     ]
                 },
                 {
+                    id: 'head_perbankan',
+                    name: 'Perbankan & Investasi',
+                    color: 'sky',
+                    subs: [
+                        { id: 'sub_adminbank', name: 'Admin Bank' },
+                        { id: 'sub_transferfee', name: 'Biaya Transfer' },
+                        { id: 'sub_investasi', name: 'Investasi' }
+                    ]
+                },
+                {
                     id: 'head_pribadi',
                     name: 'Pribadi & Admin',
                     color: 'rose',
                     subs: [
-                        { id: 'sub_adminbank', name: 'Biaya Admin Bank' },
                         { id: 'sub_kesehatan', name: 'Kesehatan & Obat' },
                         { id: 'sub_lain', name: 'Lain-lain' }
+                    ]
+                },
+                {
+                    id: 'head_lainnya',
+                    name: 'Lainnya',
+                    color: 'purple',
+                    subs: [
+                        { id: 'sub_ongkir_titipan', name: 'Titipan Ongkir Ekspedisi Paket Online' },
+                        { id: 'sub_lain_umum', name: 'Lain-lain Umum' }
                     ]
                 }
             ];
@@ -1929,6 +1966,14 @@
                     subs: [
                         { id: 'inc_sub_transfer', name: 'Transfer Masuk' },
                         { id: 'inc_sub_cashback', name: 'Cashback / Bunga' }
+                    ]
+                },
+                {
+                    id: 'inc_head_titipan',
+                    name: 'Lainnya',
+                    color: 'purple',
+                    subs: [
+                        { id: 'inc_sub_ongkir', name: 'Titipan Ongkir Ekspedisi Paket Online' }
                     ]
                 }
             ];
@@ -2043,6 +2088,7 @@
             document.getElementById('settings-user-name').textContent = userObj.name;
 
             initDefaultDatesAndTimes();
+        ensureSystemCategories();
         populateWalletDropdowns();
         populateStoreDropdown();
         populateRoutineTemplateDropdown();
@@ -2181,6 +2227,7 @@
                 const rawStores = localStorage.getItem(getUserStorageKey(uid, 'stores'));
                 savedStores = rawStores ? JSON.parse(rawStores) : getDefaultStores();
                 if (!Array.isArray(savedStores) || !savedStores.length) savedStores = getDefaultStores();
+                normalizeStoresData();
             } catch (e) {
                 savedStores = getDefaultStores();
             }
@@ -2536,6 +2583,57 @@
             return m.includes('qris') || m.includes('shopee');
         }
 
+
+        function ensureSystemCategories() {
+            // Pastikan head Perbankan & Investasi + Admin Bank ada
+            let bankHead = expenseAccounts.find(h => h.id === 'head_perbankan' || /perbankan/i.test(h.name));
+            if (!bankHead) {
+                bankHead = {
+                    id: 'head_perbankan',
+                    name: 'Perbankan & Investasi',
+                    color: 'sky',
+                    subs: [
+                        { id: 'sub_adminbank', name: 'Admin Bank' },
+                        { id: 'sub_transferfee', name: 'Biaya Transfer' }
+                    ]
+                };
+                expenseAccounts.push(bankHead);
+            } else {
+                if (!bankHead.subs.some(s => s.id === 'sub_adminbank' || /admin/i.test(s.name))) {
+                    bankHead.subs.unshift({ id: 'sub_adminbank', name: 'Admin Bank' });
+                }
+            }
+            // Pastikan income Lainnya > Titipan Ongkir ada
+            let ongkirHead = incomeAccounts.find(h => h.id === 'inc_head_titipan' || (h.name === 'Lainnya'));
+            if (!ongkirHead) {
+                incomeAccounts.push({
+                    id: 'inc_head_titipan',
+                    name: 'Lainnya',
+                    color: 'purple',
+                    subs: [{ id: 'inc_sub_ongkir', name: 'Titipan Ongkir Ekspedisi Paket Online' }]
+                });
+            } else if (!ongkirHead.subs.some(s => s.id === 'inc_sub_ongkir' || /ongkir/i.test(s.name))) {
+                ongkirHead.subs.push({ id: 'inc_sub_ongkir', name: 'Titipan Ongkir Ekspedisi Paket Online' });
+            }
+            try { persistAccounts(); } catch (e) {}
+        }
+
+        function getAdminBankIds() {
+            const head = expenseAccounts.find(h => h.id === 'head_perbankan') ||
+                expenseAccounts.find(h => /perbankan/i.test(h.name)) ||
+                expenseAccounts.find(h => h.subs && h.subs.some(s => s.id === 'sub_adminbank' || /admin bank/i.test(s.name)));
+            const sub = head ? (head.subs.find(s => s.id === 'sub_adminbank') || head.subs.find(s => /admin/i.test(s.name)) || head.subs[0]) : null;
+            return { headId: head?.id || '', subId: sub?.id || '' };
+        }
+
+        function getOngkirTitipanIds() {
+            const head = incomeAccounts.find(h => h.id === 'inc_head_titipan') ||
+                incomeAccounts.find(h => h.name === 'Lainnya') ||
+                incomeAccounts.find(h => h.subs && h.subs.some(s => /ongkir/i.test(s.name)));
+            const sub = head ? (head.subs.find(s => s.id === 'inc_sub_ongkir') || head.subs.find(s => /ongkir/i.test(s.name)) || head.subs[0]) : null;
+            return { headId: head?.id || '', subId: sub?.id || '' };
+        }
+
         function getSalesTotals(tx) {
             let gross = 0;
             let itemDiscount = 0;
@@ -2549,13 +2647,18 @@
             const extraDisc = Number(tx.extraDiscount) || 0;
             const totalDiscount = itemDiscount + extraDisc;
             const afterDiscount = Math.max(0, gross - totalDiscount);
+            // Admin QRIS/Shopee TIDAK memotong omzet & laba — di-jurnal terpisah ke Admin Bank
             const adminFee = isQrisOrShopeeMethod(tx.paymentMethod) ? Math.max(0, Number(tx.adminFee) || 0) : 0;
-            const net = Math.max(0, afterDiscount - adminFee);
+            const shippingFee = Math.max(0, Number(tx.shippingFee) || 0);
+            // net = omzet barang (setelah diskon), utuh untuk laporan & laba
+            const net = afterDiscount;
             const cogs = Number(tx.cogs) || 0;
             const grossProfit = (tx.grossProfit !== undefined && tx.grossProfit !== null)
                 ? Number(tx.grossProfit)
                 : (net - cogs);
-            return { gross, itemDiscount, extraDisc, totalDiscount, afterDiscount, adminFee, net, cogs, grossProfit };
+            // Uang yang benar-benar masuk rekening (setelah admin + termasuk ongkir)
+            const cashIn = Math.max(0, afterDiscount + shippingFee - adminFee);
+            return { gross, itemDiscount, extraDisc, totalDiscount, afterDiscount, adminFee, shippingFee, net, cogs, grossProfit, cashIn };
         }
 
         function getExpenseItemNet(item) {
@@ -2676,6 +2779,8 @@
             document.getElementById('sales-time').value = getCurrentTimeHHMM();
             document.getElementById('sales-admin-fee').value = '0';
             document.getElementById('sales-extra-discount').value = '0';
+            const shipEl = document.getElementById('sales-shipping-fee');
+            if (shipEl) shipEl.value = '0';
             document.getElementById('sales-cogs').value = '0';
             document.getElementById('sales-gross-profit').value = '0';
             document.getElementById('sales-note').value = '';
@@ -2923,7 +3028,10 @@
             const adminFee = isQrisOrShopeeMethod(paymentMethod)
                 ? Math.max(0, Number(document.getElementById('sales-admin-fee')?.value) || 0)
                 : 0;
-            const netSales = Math.max(0, afterDisc - adminFee);
+            const shippingFee = Math.max(0, Number(document.getElementById('sales-shipping-fee')?.value) || 0);
+            // Omzet & laba TIDAK dipotong admin; admin di-jurnal terpisah
+            const netSales = afterDisc;
+            const cashIn = Math.max(0, afterDisc + shippingFee - adminFee);
 
             const cogsEl = document.getElementById('sales-cogs');
             const profitEl = document.getElementById('sales-gross-profit');
@@ -2951,8 +3059,18 @@
             } else {
                 adminRow.classList.add('hidden');
             }
+            const shipRow = document.getElementById('sales-summary-shipping-row');
+            if (shipRow) {
+                if (shippingFee > 0) {
+                    shipRow.classList.remove('hidden');
+                    document.getElementById('sales-summary-shipping').textContent = `+${formatRupiah(shippingFee)}`;
+                } else {
+                    shipRow.classList.add('hidden');
+                }
+            }
 
-            document.getElementById('sales-summary-net').textContent = formatRupiah(netSales);
+            // Tampilkan dana yang masuk rekening (setelah admin + ongkir)
+            document.getElementById('sales-summary-net').textContent = formatRupiah(typeof cashIn !== 'undefined' ? cashIn : netSales);
             document.getElementById('sales-form-margin-badge').textContent = `Margin ${margin}%`;
         }
 
@@ -3041,6 +3159,7 @@
         const adminFee = isQrisOrShopeeMethod(paymentMethod)
             ? Math.max(0, Number(document.getElementById('sales-admin-fee').value) || 0)
             : 0;
+        const shippingFee = Math.max(0, Number(document.getElementById('sales-shipping-fee')?.value) || 0);
         const cogs = Math.max(0, Number(document.getElementById('sales-cogs').value) || 0);
         const grossProfit = Number(document.getElementById('sales-gross-profit').value) || 0;
         const note = document.getElementById('sales-note').value.trim();
@@ -3062,6 +3181,7 @@
             time,
             extraDiscount,
             adminFee,
+            shippingFee,
             cogs,
             grossProfit,
             note,
@@ -3092,6 +3212,64 @@
                 adjustCatalogStockByItems(txObj.items, -1);
                 const { net } = getSalesTotals(txObj);
                 showToast(`Penjualan ${formatRupiah(net)} masuk ke ${getWalletInfo(walletId).name}!`);
+            }
+
+            // Hapus jurnal otomatis lama jika sedang edit
+            if (editingTxId) {
+                receipts = receipts.filter(r => !(r.linkedSalesId === txObj.id && (r.autoJournal === 'admin' || r.autoJournal === 'ongkir')));
+            }
+
+            // Jurnal otomatis Admin QRIS/Shopee → Perbankan & Investasi / Admin Bank
+            if (adminFee > 0) {
+                const { headId, subId } = getAdminBankIds();
+                receipts.unshift({
+                    id: generateId('exp'),
+                    txType: 'expense',
+                    walletId,
+                    paymentMethod: paymentMethod,
+                    store: 'Admin QRIS/Shopee',
+                    location: '',
+                    adminFee: 0,
+                    date,
+                    time,
+                    note: `Admin ${paymentMethod} nota ${txNumber}`,
+                    autoJournal: 'admin',
+                    linkedSalesId: txObj.id,
+                    items: [{
+                        id: generateId('itm'),
+                        name: `Biaya Admin ${paymentMethod}`,
+                        qty: 1,
+                        price: adminFee,
+                        discount: 0,
+                        headId,
+                        subId
+                    }]
+                });
+            }
+
+            // Jurnal otomatis Ongkir → Lainnya / Titipan Ongkir (sebagai pemasukan titipan)
+            if (shippingFee > 0) {
+                const { headId, subId } = getOngkirTitipanIds();
+                receipts.unshift({
+                    id: generateId('inc'),
+                    txType: 'income',
+                    walletId,
+                    paymentMethod: paymentMethod,
+                    store: 'Titipan Ongkir',
+                    date,
+                    time,
+                    note: `Ongkir nota ${txNumber}`,
+                    autoJournal: 'ongkir',
+                    linkedSalesId: txObj.id,
+                    items: [{
+                        id: generateId('incitm'),
+                        name: 'Titipan Ongkir Ekspedisi Paket Online',
+                        qty: 1,
+                        price: shippingFee,
+                        headId,
+                        subId
+                    }]
+                });
             }
 
             persistReceipts();
@@ -3156,7 +3334,10 @@
             });
 
             const adminLine = st.adminFee > 0
-                ? `<div class="row small"><span>Potongan Admin</span><span>-${formatRupiah(st.adminFee)}</span></div>`
+                ? `<div class="row small"><span>Biaya Admin (jurnal)</span><span>-${formatRupiah(st.adminFee)}</span></div>`
+                : '';
+            const shipLine = (st.shippingFee || 0) > 0
+                ? `<div class="row small"><span>Ongkos Kirim</span><span>+${formatRupiah(st.shippingFee)}</span></div>`
                 : '';
 
             const html = `
@@ -3173,10 +3354,11 @@
                 <div class="dashed"></div>
                 <div class="row small"><span>Subtotal</span><span>${formatRupiah(st.gross)}</span></div>
                 ${st.totalDiscount > 0 ? `<div class="row small"><span>Potongan / Diskon</span><span>-${formatRupiah(st.totalDiscount)}</span></div>` : ''}
+                ${shipLine}
                 ${adminLine}
                 <div class="row total-line" style="margin-top:6px;">
-                    <span>TOTAL</span>
-                    <span>${formatRupiah(st.net)}</span>
+                    <span>TOTAL BAYAR</span>
+                    <span>${formatRupiah(st.cashIn != null ? st.cashIn : st.net)}</span>
                 </div>
                 <div class="dashed"></div>
                 <div class="center small" style="margin-top:6px;">
@@ -3222,8 +3404,9 @@
             lines.push('------------------------------');
             lines.push('Subtotal   : ' + formatRupiah(st.gross));
             if (st.totalDiscount > 0) lines.push('Diskon     : -' + formatRupiah(st.totalDiscount));
+            if ((st.shippingFee || 0) > 0) lines.push('Ongkir     : +' + formatRupiah(st.shippingFee));
             if (st.adminFee > 0) lines.push('Admin      : -' + formatRupiah(st.adminFee));
-            lines.push('TOTAL      : ' + formatRupiah(st.net));
+            lines.push('TOTAL BAYAR: ' + formatRupiah(st.cashIn != null ? st.cashIn : st.net));
             lines.push('==============================');
             lines.push('   Terima Kasih');
             lines.push(' Selamat Belanja Kembali');
@@ -3887,26 +4070,78 @@
             showToast('Memo tagihan dihapus.');
         }
 
-        function populateStoreDropdown(selectedStoreName = null) {
+        function normalizeStoresData() {
+            // Migrasi format lama (string[]) ke [{name, address}]
+            if (!Array.isArray(savedStores)) savedStores = [];
+            savedStores = savedStores.map(s => {
+                if (typeof s === 'string') return { name: s, address: '' };
+                if (s && typeof s === 'object' && s.name) return { name: String(s.name), address: String(s.address || '') };
+                return null;
+            }).filter(Boolean);
+            if (!savedStores.length) {
+                savedStores = getDefaultStores().map(n => typeof n === 'string' ? { name: n, address: '' } : n);
+            }
+        }
+
+        function getStoreNames() {
+            normalizeStoresData();
+            return savedStores.map(s => s.name);
+        }
+
+        function findStoreByName(name) {
+            normalizeStoresData();
+            return savedStores.find(s => s.name === name) || null;
+        }
+
+        function populateStoreDropdown(selectedStoreName = null, filterText = null) {
+            normalizeStoresData();
             const sel = document.getElementById('input-store-select');
-            const currentVal = selectedStoreName || sel.value || savedStores[0] || 'Warung';
-            sel.innerHTML = savedStores.map(st => `<option value="${escapeHtml(st)}">${escapeHtml(st)}</option>`).join('');
-            if (savedStores.includes(currentVal)) {
+            if (!sel) return;
+            const q = (filterText !== null ? filterText : (document.getElementById('input-store-search')?.value || '')).trim().toLowerCase();
+            let list = savedStores;
+            if (q) {
+                list = savedStores.filter(s =>
+                    s.name.toLowerCase().includes(q) ||
+                    (s.address || '').toLowerCase().includes(q)
+                );
+            }
+            const currentVal = selectedStoreName || sel.value || (savedStores[0] && savedStores[0].name) || 'Warung';
+            sel.innerHTML = list.map(st => {
+                const label = st.address ? `${st.name} — ${st.address}` : st.name;
+                return `<option value="${escapeHtml(st.name)}">${escapeHtml(label)}</option>`;
+            }).join('');
+            if (!list.length) {
+                sel.innerHTML = `<option value="">-- Tidak ada hasil --</option>`;
+            } else if ([...sel.options].some(o => o.value === currentVal)) {
                 sel.value = currentVal;
-            } else if (currentVal) {
-                savedStores.unshift(currentVal);
-                persistStores();
-                sel.innerHTML = savedStores.map(st => `<option value="${escapeHtml(st)}">${escapeHtml(st)}</option>`).join('');
-                sel.value = currentVal;
+            } else if (selectedStoreName && !list.some(s => s.name === selectedStoreName)) {
+                // keep selection even if filtered out
+                const st = findStoreByName(selectedStoreName);
+                if (st) {
+                    const label = st.address ? `${st.name} — ${st.address}` : st.name;
+                    sel.innerHTML = `<option value="${escapeHtml(st.name)}">${escapeHtml(label)}</option>` + sel.innerHTML;
+                    sel.value = selectedStoreName;
+                }
             }
             renderCustomStoreChips();
+            onStoreSelectChange();
+        }
+
+        function filterStoreOptions() {
+            populateStoreDropdown(null);
         }
 
         function onStoreSelectChange() {
-            const chosen = document.getElementById('input-store-select').value;
+            const chosen = document.getElementById('input-store-select')?.value || '';
+            const st = findStoreByName(chosen);
+            const locEl = document.getElementById('input-store-location');
+            if (locEl && st) {
+                // isi alamat otomatis jika field lokasi masih kosong atau sebelumnya dari toko lain
+                locEl.value = st.address || locEl.value || '';
+            }
             if (/listrik|pln|pdam|pulsa|token|wifi/i.test(chosen)) {
                 const methodEl = document.getElementById('input-payment-method');
-                if (methodEl.value === 'Tunai' || methodEl.value === 'QRIS') {
+                if (methodEl && (methodEl.value === 'Tunai' || methodEl.value === 'QRIS')) {
                     const bankWallet = wallets.find(w => w.type === 'bank');
                     if (bankWallet) document.getElementById('input-wallet').value = bankWallet.id;
                     methodEl.value = 'Transfer / Debit';
@@ -3917,49 +4152,122 @@
 
         function toggleStoreManagerBox() {
             const box = document.getElementById('store-manager-box');
+            if (!box) return;
             box.classList.toggle('hidden');
             if (!box.classList.contains('hidden')) {
-                document.getElementById('new-store-name-input').focus();
+                cancelEditStore();
+                document.getElementById('new-store-name-input')?.focus();
                 renderCustomStoreChips();
             }
         }
 
         function addCustomStoreOption() {
-            const inp = document.getElementById('new-store-name-input');
-            const name = (inp.value || '').trim();
+            const nameInp = document.getElementById('new-store-name-input');
+            const addrInp = document.getElementById('new-store-address-input');
+            const oldName = (document.getElementById('edit-store-old-name')?.value || '').trim();
+            const name = (nameInp?.value || '').trim();
+            const address = (addrInp?.value || '').trim();
             if (!name) {
                 showToast('Masukkan nama toko terlebih dahulu.', 'error');
                 return;
             }
-            if (!savedStores.some(s => s.toLowerCase() === name.toLowerCase())) {
-                savedStores.unshift(name);
-                persistStores();
+            normalizeStoresData();
+            if (oldName) {
+                // mode edit
+                const idx = savedStores.findIndex(s => s.name === oldName);
+                if (idx !== -1) {
+                    // cek bentrok nama baru
+                    if (name !== oldName && savedStores.some(s => s.name.toLowerCase() === name.toLowerCase())) {
+                        showToast('Nama toko sudah ada.', 'error');
+                        return;
+                    }
+                    savedStores[idx] = { name, address };
+                    persistStores();
+                    cancelEditStore();
+                    populateStoreDropdown(name);
+                    showToast(`Toko "${name}" diperbarui.`);
+                    return;
+                }
             }
-            const exact = savedStores.find(s => s.toLowerCase() === name.toLowerCase()) || name;
-            inp.value = '';
-            populateStoreDropdown(exact);
-            showToast(`Toko "${exact}" ditambahkan ke daftar.`);
+            if (savedStores.some(s => s.name.toLowerCase() === name.toLowerCase())) {
+                // update address if exists
+                const existing = savedStores.find(s => s.name.toLowerCase() === name.toLowerCase());
+                existing.address = address;
+                persistStores();
+                if (nameInp) nameInp.value = '';
+                if (addrInp) addrInp.value = '';
+                populateStoreDropdown(existing.name);
+                showToast(`Alamat toko "${existing.name}" diperbarui.`);
+                return;
+            }
+            savedStores.unshift({ name, address });
+            persistStores();
+            if (nameInp) nameInp.value = '';
+            if (addrInp) addrInp.value = '';
+            populateStoreDropdown(name);
+            showToast(`Toko "${name}" ditambahkan.`);
+        }
+
+        function startEditStore(storeName) {
+            const st = findStoreByName(decodeURIComponent(storeName));
+            if (!st) return;
+            const box = document.getElementById('store-manager-box');
+            if (box) box.classList.remove('hidden');
+            document.getElementById('edit-store-old-name').value = st.name;
+            document.getElementById('new-store-name-input').value = st.name;
+            document.getElementById('new-store-address-input').value = st.address || '';
+            const title = document.getElementById('store-manager-title');
+            if (title) title.textContent = 'Edit Toko';
+            const btn = document.getElementById('store-save-btn');
+            if (btn) btn.textContent = 'Update Toko';
+            const cancelBtn = document.getElementById('store-cancel-edit-btn');
+            if (cancelBtn) cancelBtn.classList.remove('hidden');
+            document.getElementById('new-store-name-input')?.focus();
+        }
+
+        function cancelEditStore() {
+            const oldEl = document.getElementById('edit-store-old-name');
+            if (oldEl) oldEl.value = '';
+            const nameInp = document.getElementById('new-store-name-input');
+            const addrInp = document.getElementById('new-store-address-input');
+            if (nameInp) nameInp.value = '';
+            if (addrInp) addrInp.value = '';
+            const title = document.getElementById('store-manager-title');
+            if (title) title.textContent = 'Kelola Daftar Toko';
+            const btn = document.getElementById('store-save-btn');
+            if (btn) btn.textContent = 'Simpan Toko';
+            const cancelBtn = document.getElementById('store-cancel-edit-btn');
+            if (cancelBtn) cancelBtn.classList.add('hidden');
         }
 
         function removeCustomStoreOption(storeName) {
+            normalizeStoresData();
             if (savedStores.length <= 1) {
                 showToast('Minimal harus ada 1 nama toko di daftar.', 'error');
                 return;
             }
-            savedStores = savedStores.filter(s => s !== storeName);
+            const name = decodeURIComponent(storeName);
+            savedStores = savedStores.filter(s => s.name !== name);
             persistStores();
-            populateStoreDropdown(savedStores[0]);
-            showToast(`"${storeName}" dihapus dari daftar toko.`);
+            populateStoreDropdown(savedStores[0]?.name);
+            showToast(`"${name}" dihapus dari daftar toko.`);
         }
 
         function renderCustomStoreChips() {
             const chipsEl = document.getElementById('custom-store-chips');
             if (!chipsEl) return;
+            normalizeStoresData();
             chipsEl.innerHTML = savedStores.map(st => `
-                <span class="inline-flex items-center gap-1 text-[10px] font-bold bg-slate-800 text-emerald-400 border border-emerald-700/60 px-2 py-1 rounded-lg">
-                    ${escapeHtml(st)}
-                    <button type="button" onclick="removeCustomStoreOption('${escapeHtml(st)}')" class="text-slate-400 hover:text-rose-400">&times;</button>
-                </span>
+                <div class="flex items-center justify-between gap-2 text-[10px] font-bold bg-slate-800 text-emerald-400 border border-emerald-700/60 px-2.5 py-1.5 rounded-lg">
+                    <div class="min-w-0">
+                        <p class="truncate text-emerald-300">${escapeHtml(st.name)}</p>
+                        ${st.address ? `<p class="truncate text-slate-400 font-medium">${escapeHtml(st.address)}</p>` : ''}
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                        <button type="button" onclick="startEditStore('${encodeURIComponent(st.name)}')" class="text-sky-400 hover:text-sky-300 px-1" title="Edit">✎</button>
+                        <button type="button" onclick="removeCustomStoreOption('${encodeURIComponent(st.name)}')" class="text-slate-400 hover:text-rose-400 px-1" title="Hapus">&times;</button>
+                    </div>
+                </div>
             `).join('');
         }
 
@@ -3968,7 +4276,7 @@
             document.getElementById('nav-input-label').textContent = 'Catat';
             const tplSel = document.getElementById('routine-bill-template-select');
             if (tplSel) tplSel.value = '';
-            populateStoreDropdown(savedStores[0] || 'Indomaret');
+            populateStoreDropdown((savedStores[0] && savedStores[0].name) ? savedStores[0].name : (typeof savedStores[0] === 'string' ? savedStores[0] : 'Indomaret'));
             document.getElementById('input-store-location').value = '';
             document.getElementById('input-admin-fee').value = '0';
             document.getElementById('input-date').value = new Date().toISOString().split('T')[0];
@@ -4946,6 +5254,8 @@
                 const deletedTx = receipts.find(r => r.id === txId);
                 if (deletedTx && deletedTx.txType === 'sales') {
                     adjustCatalogStockByItems(deletedTx.items, +1);
+                    // Hapus jurnal otomatis terkait (admin & ongkir)
+                    receipts = receipts.filter(r => r.linkedSalesId !== txId);
                 }
                 receipts = receipts.filter(r => r.id !== txId);
                 persistReceipts();
@@ -4974,6 +5284,8 @@
             document.getElementById('sales-time').value = tx.time || getCurrentTimeHHMM();
             document.getElementById('sales-admin-fee').value = tx.adminFee || 0;
             document.getElementById('sales-extra-discount').value = tx.extraDiscount || 0;
+            const shipLoad = document.getElementById('sales-shipping-fee');
+            if (shipLoad) shipLoad.value = tx.shippingFee || 0;
             document.getElementById('sales-cogs').value = tx.cogs || 0;
             document.getElementById('sales-note').value = tx.note || '';
             salesFormItems = (tx.items || []).map(i => ({ ...i }));
@@ -4991,7 +5303,7 @@
             document.getElementById('nav-input-label').textContent = 'Edit';
             document.getElementById('input-wallet').value = tx.walletId || wallets[0]?.id;
             document.getElementById('input-payment-method').value = tx.paymentMethod || 'Tunai';
-            populateStoreDropdown(tx.store || savedStores[0] || 'Warung');
+            populateStoreDropdown(tx.store || (savedStores[0] && savedStores[0].name) || (typeof savedStores[0] === 'string' ? savedStores[0] : 'Warung'));
             document.getElementById('input-store-location').value = tx.location || '';
             document.getElementById('input-admin-fee').value = tx.adminFee || 0;
             document.getElementById('input-date').value = tx.date;
@@ -5955,12 +6267,15 @@
             if (countEl) countEl.textContent = storeCatalog.length;
 
             if (purSel) {
-                const prev = purSel.value;
-                purSel.innerHTML = storeCatalog.length
-                    ? storeCatalog.map(c => `<option value="${escapeHtml(c.code)}">${escapeHtml(c.code)} - ${escapeHtml(c.name)} (Stok: ${Number(c.stock) || 0})</option>`).join('')
-                    : `<option value="">Belum ada item</option>`;
-                if (prev && storeCatalog.some(c => c.code === prev)) purSel.value = prev;
-                onPurchaseItemSelect();
+                if (typeof filterPurchaseItemOptions === 'function') filterPurchaseItemOptions();
+                else {
+                    const prev = purSel.value;
+                    purSel.innerHTML = storeCatalog.length
+                        ? storeCatalog.map(c => `<option value="${escapeHtml(c.code)}">${escapeHtml(c.code)} - ${escapeHtml(c.name)} (Stok: ${Number(c.stock) || 0})</option>`).join('')
+                        : `<option value="">Belum ada item</option>`;
+                    if (prev && storeCatalog.some(c => c.code === prev)) purSel.value = prev;
+                    onPurchaseItemSelect();
+                }
             }
 
             if (!listEl) return;
@@ -6046,11 +6361,38 @@
             showToast(`Item ${code} tersimpan.`);
         }
 
+
+        function filterPurchaseItemOptions() {
+            const q = (document.getElementById('purchase-item-search')?.value || '').trim().toLowerCase();
+            const purSel = document.getElementById('purchase-item-code');
+            if (!purSel) return;
+            const prev = purSel.value;
+            const filtered = storeCatalog.filter(c =>
+                !q ||
+                c.code.toLowerCase().includes(q) ||
+                c.name.toLowerCase().includes(q) ||
+                (c.size || '').toLowerCase().includes(q)
+            );
+            purSel.innerHTML = filtered.length
+                ? filtered.map(c => `<option value="${escapeHtml(c.code)}">${escapeHtml(c.code)} - ${escapeHtml(c.name)} (Stok: ${Number(c.stock) || 0})</option>`).join('')
+                : `<option value="">-- Tidak ditemukan --</option>`;
+            if (prev && filtered.some(c => c.code === prev)) purSel.value = prev;
+            onPurchaseItemSelect();
+            const hint = document.getElementById('purchase-item-hint');
+            if (hint) {
+                hint.textContent = filtered.length ? `${filtered.length} item cocok` : 'Tidak ada item cocok';
+            }
+        }
+
         function onPurchaseItemSelect() {
             const code = document.getElementById('purchase-item-code')?.value;
             const item = storeCatalog.find(c => c.code === code);
             const cogsInp = document.getElementById('purchase-unit-cogs');
             if (item && cogsInp) cogsInp.value = Number(item.cogs) || 0;
+            const hint = document.getElementById('purchase-item-hint');
+            if (hint && item) {
+                hint.textContent = `${item.code} • ${item.name} • Stok: ${Number(item.stock) || 0}`;
+            }
         }
 
         function submitItemPurchase() {
